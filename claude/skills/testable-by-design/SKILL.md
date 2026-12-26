@@ -23,7 +23,7 @@ Games are hard to test when rules live inside MonoBehaviours, depend on real tim
 |---|---|---|---|
 | Unit | EditMode tests (Unity Test Framework / NUnit) | ms | Rule bugs, math, edge cases, save migration |
 | Simulation | EditMode test running thousands of seeded games with a bot policy | seconds | Balance: win rates, economy inflation, softlocks |
-| Integration | PlayMode tests loading a scene | seconds–minutes | Wiring, prefabs, scene flow |
+| Integration | PlayMode tests loading a scene, or playing the whole app (`unity-headless-check`) | seconds–minutes | Wiring, prefabs, scene flow |
 | Soak | Bot playing a dev build on device for 30–60 min | minutes | Leaks, heat, rare crashes |
 
 **Empty assemblies don't exist.** Unity compiles an asmdef only if its folder has at least one `.cs` file. An empty test assembly never shows in the Test Runner, and an empty runtime assembly can't be referenced by a test. Give every new test assembly one real test from day one (for example a check that its package's asmdef references follow the layer rule) instead of an `Assert.Pass()` placeholder.

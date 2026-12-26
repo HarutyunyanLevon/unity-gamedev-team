@@ -11,6 +11,8 @@ Goal: anyone on the team can reach any game state in a few taps, on device, with
 
 ## The framework (install once)
 
+If the project already has its own cheat framework, extend that one and skip this section.
+
 Reference code is in `reference/` next to this file. Copy it into the game:
 
 | File | Goes to | What it is |

@@ -22,6 +22,11 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **Input for the platform.** `mobile`: touch first, respect safe areas, don't assume a keyboard. `pc-steam`: mouse and keyboard first through the Input System, rebindable, no touch assumptions.
 - **SDKs behind interfaces.** Ads, IAP, analytics and remote config are accessed through game-owned interfaces with a mock implementation.
 - **Async loading.** Use Addressables or async scene loads for anything big; never block the main thread on load.
+- **Assets in two bundles are two objects.** With Addressables, an asset that several groups, or a group and the build itself, refer to is copied into each unless it is an entry itself. Compare such ScriptableObjects by id, never with `==`.
+- **A subclass must not reuse the name of a base class's serialized field**, private ones included. Unity then serializes neither and logs only an error.
+- **C# version**: Unity compiles C# 9 by default. A `csc.rsp` with `-langversion:12` beside an asmdef turns on newer syntax for that assembly, where the Unity version's compiler has it. Check that it builds with IL2CPP too.
+- **Quick swipes**: the last movement and the release can land in the same frame, so handle a drag in the release frame too. Test with `adb shell input swipe` and a duration of 60 ms.
+- **Look for a built-in first.** Recent uGUI versions ship things people used to write, such as `SafeArea`.
 - **Serialized fields** use `[SerializeField] private` and `[FormerlySerializedAs]` when renaming, so existing data isn't lost.
 
 ## Editing Unity files
@@ -42,5 +47,5 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - Compiles with no new warnings.
 - Covered by an EditMode or PlayMode test when the logic is non-trivial, or a written manual test step otherwise.
 - New or changed systems have their cheats (`debug-cheats`), listed in `docs/gamedev/CHEATS.md`.
-- Verified in Play Mode if you can run it; otherwise state it is unverified.
+- Verified in Play Mode (`unity-headless-check` when nobody is at the Editor); otherwise state it is unverified.
 - Report: files changed, what to test by hand, new tunables, and any follow-ups.

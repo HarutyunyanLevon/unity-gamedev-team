@@ -1,0 +1,74 @@
+---
+name: unity-headless-check
+description: Use to verify Unity work without a person at the Editor - batch-mode compile and tests, a PlayMode test that plays the whole app, screenshots of every screen that you then look at, and an Android build on an emulator. Use after building or changing scenes, prefabs, UI or game flow, and before saying that something works.
+---
+
+# Unity Headless Check
+
+"It compiles" says nothing about a scene. This is how to see the game run when nobody is there to press Play. If the Editor is open with this project, use `unity:unity-pipeline` instead: batch mode can't open a project twice.
+
+## 1. Cheap first
+
+| Check | How | Time |
+|---|---|---|
+| Rules without Unity | If the rules asmdef has `noEngineReferences`, compile it and its tests with a small `.csproj` outside the project and run `dotnet test` | seconds |
+| Compile | `Unity -batchmode -nographics -quit -projectPath <p> -logFile <log>`, then search the log for `error CS` | under a minute |
+| EditMode tests | `-batchmode -nographics -runTests -testPlatform EditMode -testResults <xml>` | minutes |
+| Whole app | PlayMode test, below | about a minute |
+
+- Never pass `-quit` together with `-runTests`: the Editor may quit before the tests run.
+- Give every run a time limit. A hung Editor writes nothing.
+- Check first that no Editor has the project open, and stop only an Editor that you started.
+
+## 2. Play the whole app in one PlayMode test
+
+Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): hub, every window, start a level, make moves, use boosters, lose, continue, win, collect, back to the hub. Reach the end states with the game's cheats. Unexpected errors in the log fail the test on their own, which is most of its value.
+
+- Wait for a condition with a time limit, never for a fixed time alone.
+- Move the player's save away before the test and put it back after it, also when it fails.
+- A project that sets `EditorSceneManager.playModeStartScene` must clear it when the active scene's name starts with `InitTestScene` (listen to `sceneSaved`). Otherwise the test runner never starts and the run hangs without a message.
+
+## 3. Take screenshots, then look at them
+
+`ScreenCapture` gives nothing in batch mode. Instead, and without `-nographics`:
+
+1. Set `Camera.main.targetTexture` to a `RenderTexture` of the size you want.
+2. Switch the root overlay canvases to `ScreenSpaceCamera` with that camera for the shot.
+3. `Canvas.ForceUpdateCanvases()`, `camera.Render()`, `ReadPixels`, save as PNG, and put everything back.
+
+Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. Put the pictures on one contact sheet and open it. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
+
+Shoot one screen at several moments (0.1, 0.5, 2, 4 s) when something looks wrong once.
+
+## 4. Building scenes and prefabs from code
+
+A one-off editor script is a good way to make the first version of many prefabs. Then:
+
+- Check by reflection that every serialized reference of the project's own components is set, and fail if not.
+- Opening a scene in `Single` mode destroys assets that only local variables hold. Create scenes additively, save and close them.
+- Delete the script before committing. If it stays, somebody will run it over later work done in the Inspector.
+
+## 5. Then run a real build
+
+In the Editor, Addressables load straight from the asset database and nothing is stripped, so a broken build still passes everything above. Make a development build once per stage at least, and play a level in it.
+
+**Building for Android**
+
+- Set the target SDK to a number. On automatic, Unity asks `sdkmanager` for it, which can fail.
+- `sdkmanager.bat` breaks when Unity is installed under a path with brackets, such as `Program Files (x86)`. Start `Unity.exe` through a directory junction without brackets, or install Unity elsewhere.
+- A failed SDK tool dumps all environment variables into the build log. Search the log for the lines you need; never print that part.
+
+**On an emulator**
+
+- Use your own temporary virtual device (`ANDROID_AVD_HOME` in a scratch folder), not the owner's: theirs may be full, and its apps are not yours to remove.
+- An x86_64 image from Android 11 on also runs ARM64 builds. A development build can crash in the emulator's Vulkan driver (`vulkan.ranchu.so`); start it with OpenGL: `adb shell "am start -n <package>/com.unity3d.player.UnityPlayerGameActivity -e unity -force-gles31"`.
+- `adb exec-out screencap -p` takes the picture, `adb shell input tap` and `input swipe` play.
+- Search `adb logcat -s Unity` for `E Unity`. **"Could not produce class with ID n"** means an engine component was left out of the build. If Addressables' `link.xml` lists it, look up its module in `<Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/modules.asset`: every module it depends on must be allowed by the packages in the manifest. For example, `SpriteMask` needs `com.unity.modules.tilemap`, and nothing warns you in the Editor.
+
+## What this does not prove
+
+An emulator shows that the build works. Frame rate, heat, touch feel, vibration and safe areas need a phone (`mobile-device-check`, `unity-profiling`). Say which of these you did not check.
+
+## Output
+
+Which runs passed with their counts, the contact sheet, what you saw in it, and what is still unverified.

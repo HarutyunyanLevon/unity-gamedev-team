@@ -2,7 +2,7 @@
 
 A team of Claude Code agents, skills and commands for building **Unity games**, from concept to live ops. Mobile (Android + iOS) by default, or PC/Steam: put `Platform: pc-steam` in the game project's `CLAUDE.md` (outside the team block).
 
-**11 agents · 28 skills · 4 commands**, organized around a stage pipeline: one stage at a time, cheap checks often, one gate per stage.
+**11 agents · 29 skills · 4 commands**, organized around a stage pipeline: one stage at a time, cheap checks often, one gate per stage.
 
 ## Install into a game project
 
@@ -59,7 +59,7 @@ Optional: if the Unity plugin skills (`unity:*`, `unity-perf:*`) are installed, 
 | Area | Skills |
 |---|---|
 | Pipeline | `stage-ladder`, `game-review`, `release-gate`, `dreamer-bridge` |
-| Unity engineering | `unity-project-audit`, `unity-safe-reorganization`, `unity-dependency-audit`, `asmdef-layering-check`, `unity-debugging`, `unity-profiling`, `testable-by-design`, `debug-cheats` |
+| Unity engineering | `unity-project-audit`, `unity-safe-reorganization`, `unity-dependency-audit`, `asmdef-layering-check`, `unity-debugging`, `unity-profiling`, `testable-by-design`, `unity-headless-check`, `debug-cheats` |
 | Design and feel | `core-loop-review`, `ftue-review`, `difficulty-curve`, `economy-balance`, `ui-ux-audit`, `non-slop`, `tuning-workbench` |
 | Quality | `regression-check`, `playtest-triage`, `retrospective`, `quality-gauntlet` |
 | Mobile | `store-readiness`, `mobile-device-check`, `ads-mediation-review`, `store-art-aso`, `short-form-video` |

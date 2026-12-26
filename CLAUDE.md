@@ -71,6 +71,7 @@ The game project's `CLAUDE.md` names its platform on a line **outside** this blo
 | IAP, ads, pricing | `game-monetization-manager` |
 | Remote config, flags, analytics, A/B | `game-config-analytics-engineer` |
 | Store builds and submission | `mobile-release-engineer` |
+| Prove that scenes and screens work with nobody at the Editor | `unity-headless-check` skill |
 | Package or asmdef added or changed | `asmdef-layering-check` skill |
 | Before any commit; settings you didn't touch | `settings-drift-check` skill |
 <!-- unity-gamedev-team:end -->
