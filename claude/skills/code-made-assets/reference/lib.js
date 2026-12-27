@@ -21,5 +21,14 @@ function svg(draw, size=256, shadow=true, view=256) {
   n = 0; defs = []; const body = draw();
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${vw} ${vh}"><defs>${defs.join('')}<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="${SHADOW}" flood-opacity=".45"/></filter></defs>${shadow?`<g filter="url(#sh)">${body}</g>`:body}</svg>`;
 }
+// The same light on everything, from the upper left: rim light, shade inside the outline, shadow on what is behind. far 0..1 = how deep in the shade.
+// Give it a thing that is already turned, or its light turns too.
+const lit=(q,{far=0,drop=[9,12],soft=6,sh=.5,k=1,cool=0}={})=>{const i='L'+n++,a=1-far*.52,f=n=>n.toFixed(3);
+ return `<filter id="${i}" x="-25%" y="-25%" width="160%" height="165%" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values="${f(a)} 0 0 0 ${f(far*.075)} 0 ${f(a*(1-far*.12))} 0 0 ${f(far*.02)} 0 0 ${f(a*(1-far*.02))} 0 ${f(far*.11)} 0 0 0 1 0" result="G"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="${3.6*k}" result="N"/><feGaussianBlur in="N" stdDeviation="${4.5*k}" result="B"/><feOffset in="B" dx="${-9*k}" dy="${-10*k}" result="O"/><feComposite in="N" in2="O" operator="out" result="C"/><feFlood flood-color="${SHADOW}" flood-opacity=".5"/><feComposite in2="C" operator="in" result="D"/>
+<feOffset in="B" dx="${7*k}" dy="${8*k}" result="P"/><feComposite in="N" in2="P" operator="out" result="Q"/><feFlood flood-color="#ffe3a0" flood-opacity="${f(.5*(1-far*.75))}"/><feComposite in2="Q" operator="in" result="R"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="${soft}"/><feOffset dx="${drop[0]}" dy="${drop[1]}" result="T"/><feFlood flood-color="${SHADOW}" flood-opacity="${sh}"/><feComposite in2="T" operator="in" result="U"/>
+<feMerge><feMergeNode in="U"/><feMergeNode in="G"/><feMergeNode in="D"/><feMergeNode in="R"/></feMerge></filter><g filter="url(#${i})">${q}</g>`;};
 const save = (file, draw, size, shadow, view) => fs.writeFileSync(file, new Resvg(svg(draw,size,shadow,view)).render().asPng());
-module.exports = { lin,rad,p,line,c,el,rr,g,at,rng,svg,save };
+module.exports = { lin,rad,p,line,c,el,rr,g,at,rng,svg,lit,save };

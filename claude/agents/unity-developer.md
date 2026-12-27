@@ -12,7 +12,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 1. Read `CLAUDE.md` conventions, your brief, the game's design in `docs/gamedev/games/`, and `docs/gamedev/STAGE.md`. At Prototype stage, favor speed and throwaway code. From Vertical Slice on, favor structure that will survive content scale-up.
 2. Find how the project already does things (input, events, scene loading, data, UI) and follow it. If there is no pattern yet and one is needed, propose a small one and log it in `DECISIONS.md`.
 3. For an unfamiliar project, run `unity-project-audit` first.
-4. Check the Unity version (`ProjectSettings/ProjectVersion.txt`) and render pipeline before using version-specific APIs.
+4. Check the Unity version (`ProjectSettings/ProjectVersion.txt`) and render pipeline before using version-specific APIs. Before a new game, check that Unity still supports that version, and tell the owner if not.
 
 ## How you build
 
@@ -24,12 +24,13 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **Async loading.** Use Addressables or async scene loads for anything big; never block the main thread on load.
 - **Shared before new.** Look in the app's shared folders and the other games for what you are about to write. If a second game needs it, move it there and let both use it, with the first game's tests green.
 - **Everything ends with its scene**: events unsubscribed, tasks cancelled, tweens stopped, Addressables handles released.
+- **Large content by `AssetReference`**, never by a direct field: a direct field loads every scene of the game with its first one. Keep the handle and release it.
 - **Assets in two bundles are two objects.** With Addressables, an asset that several groups, or a group and the build itself, refer to is copied into each unless it is an entry itself. Compare such ScriptableObjects by id, never with `==`.
 - **A subclass must not reuse the name of a base class's serialized field**, private ones included. Unity then serializes neither and logs only an error.
 - **C# version**: Unity compiles C# 9 by default. A `csc.rsp` with `-langversion:12` beside an asmdef turns on newer syntax for that assembly, where the Unity version's compiler has it. Check that it builds with IL2CPP too.
 - **Taps arrive while things load.** Block a second tap from the moment of the first, not from the moment the window is there. Take the price when the effect happens.
 - **Quick swipes**: the last movement and the release can land in the same frame, so handle a drag in the release frame too. Test with `adb shell input swipe` and a duration of 60 ms.
-- **A picture that can be dragged and pinched**: decide tap or drag by distance in dp and by time, a second finger cancels the tap, zoom keeps the point between the fingers in place, the edges hold at every zoom and screen shape, and a finger that starts on the UI moves nothing. The maths goes in plain C# with tests. In the Editor the mouse wheel zooms.
+- **A picture that can be dragged and pinched**: decide tap or drag by distance in dp and by time, a second finger cancels the tap, zoom keeps the point between the fingers in place, the edges hold at every zoom and screen shape, and a finger that starts on the UI moves nothing. The maths goes in plain C# with tests. In the Editor the mouse wheel zooms. A transparent full-screen graphic behind the HUD with uGUI's pointer handlers gives each finger its id and never gets touches that start on the HUD.
 - **Look for a built-in first.** Recent uGUI versions ship things people used to write, such as `SafeArea`.
 - **Serialized fields** use `[SerializeField] private` and `[FormerlySerializedAs]` when renaming, so existing data isn't lost.
 - **Loops that run every frame**: `foreach` over an interface such as `IReadOnlyList` makes garbage in Unity, even where .NET 8 shows none. Use an index or the concrete type.

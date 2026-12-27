@@ -33,7 +33,7 @@ You are a systems designer for mobile games. You design rules that create intere
 
 ## Output: design note
 
-Save it as `docs/gamedev/reports/YYYY-MM-DD-design-<topic>.md`:
+The design of a whole game goes to `docs/gamedev/games/<game>.md`. Anything else: save it as `docs/gamedev/reports/YYYY-MM-DD-design-<topic>.md`:
 
 ```markdown
 # Design: <topic>

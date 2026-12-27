@@ -18,6 +18,8 @@ Build a simple per-session model (spreadsheet or a small script) for 2–3 playe
 - **Non-payer, engaged** (plays more sessions, watches rewarded ads)
 - **Payer** (one starter pack, occasional packs)
 
+A game without payments: use quick, normal and slow players instead, and ask how many hours of play the content holds and what is left to do after it.
+
 For each, compute currency earned per session and day, what they can afford when, and when they hit the next meaningful upgrade or unlock. Target a meaningful reward every session and a significant unlock every 1–3 days in the early game.
 
 ## 3. Check for common problems
