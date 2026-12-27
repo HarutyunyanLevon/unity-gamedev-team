@@ -74,12 +74,14 @@ In the Editor, Addressables load straight from the asset database and nothing is
 
 - Use your own temporary virtual device (`ANDROID_AVD_HOME` in a scratch folder), not the owner's: theirs may be full, and its apps are not yours to remove.
 - An x86_64 image from Android 11 on also runs ARM64 builds. A development build can crash in the emulator's Vulkan driver (`vulkan.ranchu.so`); start it with OpenGL: `adb shell "am start -n <package>/com.unity3d.player.UnityPlayerGameActivity -e unity -force-gles31"`.
+- Turn on a notch before you start the game: `adb shell cmd overlay enable com.android.internal.display.cutout.emulation.tall`. Turn off Android's full screen notice: `adb shell settings put secure immersive_mode_confirmations confirmed`.
+- Look at states that a fresh save never shows: a timer beside a number, no lives, long numbers. That is where labels collide.
 - `adb exec-out screencap -p` takes the picture, `adb shell input tap` and `input swipe` play.
 - Search `adb logcat -s Unity` for `E Unity`. **"Could not produce class with ID n"** means an engine component was left out of the build. If Addressables' `link.xml` lists it, look up its module in `<Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/modules.asset`: every module it depends on must be allowed by the packages in the manifest. For example, `SpriteMask` needs `com.unity.modules.tilemap`, and nothing warns you in the Editor.
 
 ## What this does not prove
 
-An emulator shows that the build works. Frame rate, heat, touch feel, vibration and safe areas need a phone (`mobile-device-check`, `unity-profiling`). Say which of these you did not check.
+An emulator shows that the build works. Frame rate, heat, touch feel, vibration and the safe area of real models need a phone (`mobile-device-check`, `unity-profiling`). Say which of these you did not check.
 
 ## Output
 
