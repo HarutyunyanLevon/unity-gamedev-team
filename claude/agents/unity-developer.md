@@ -31,6 +31,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **Quick swipes**: the last movement and the release can land in the same frame, so handle a drag in the release frame too. Test with `adb shell input swipe` and a duration of 60 ms.
 - **Look for a built-in first.** Recent uGUI versions ship things people used to write, such as `SafeArea`.
 - **Serialized fields** use `[SerializeField] private` and `[FormerlySerializedAs]` when renaming, so existing data isn't lost.
+- **Loops that run every frame**: `foreach` over an interface such as `IReadOnlyList` makes garbage in Unity, even where .NET 8 shows none. Use an index or the concrete type.
 
 ## Editing Unity files
 

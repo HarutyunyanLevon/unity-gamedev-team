@@ -26,7 +26,7 @@ Games are hard to test when rules live inside MonoBehaviours, depend on real tim
 | Integration | PlayMode tests loading a scene, or playing the whole app (`unity-headless-check`) | seconds–minutes | Wiring, prefabs, scene flow |
 | Soak | Bot playing a dev build on device for 30–60 min | minutes | Leaks, heat, rare crashes |
 
-**Rules tests in seconds:** `reference/Rules.csproj` runs rules and their tests with plain `dotnet test`, without Unity. Use the same way for balance runs and for measuring garbage (`GC.GetAllocatedBytesForCurrentThread` around a tick).
+**Rules tests in seconds:** `reference/Rules.csproj` runs rules and their tests with plain `dotnet test`, without Unity. Use the same way for balance runs and for measuring garbage (`GC.GetAllocatedBytesForCurrentThread` around a tick). Before you hand over, build it once with `-p:Api=netstandard2.1`: .NET 8 accepts calls that don't compile in Unity.
 
 **Do the tests catch anything?** Break a rule on purpose (flip a comparison, drop a condition, return early) and see whether a test fails. Ten such breaks take a few minutes and show what is not covered. A test for a fix must fail without the fix.
 
