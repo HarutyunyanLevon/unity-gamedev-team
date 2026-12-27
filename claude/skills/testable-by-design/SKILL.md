@@ -26,11 +26,17 @@ Games are hard to test when rules live inside MonoBehaviours, depend on real tim
 | Integration | PlayMode tests loading a scene, or playing the whole app (`unity-headless-check`) | seconds–minutes | Wiring, prefabs, scene flow |
 | Soak | Bot playing a dev build on device for 30–60 min | minutes | Leaks, heat, rare crashes |
 
+**Rules tests in seconds:** `reference/Rules.csproj` runs rules and their tests with plain `dotnet test`, without Unity. Use the same way for balance runs and for measuring garbage (`GC.GetAllocatedBytesForCurrentThread` around a tick).
+
+**Do the tests catch anything?** Break a rule on purpose (flip a comparison, drop a condition, return early) and see whether a test fails. Ten such breaks take a few minutes and show what is not covered. A test for a fix must fail without the fix.
+
+**Saves:** a test that reopens the game must go through the real save format. Handing the same object to a new game proves nothing. Open old saves with a changed config too: more slots, another board size, a renamed item.
+
 **Empty assemblies don't exist.** Unity compiles an asmdef only if its folder has at least one `.cs` file. An empty test assembly never shows in the Test Runner, and an empty runtime assembly can't be referenced by a test. Give every new test assembly one real test from day one (for example a check that its package's asmdef references follow the layer rule) instead of an `Assert.Pass()` placeholder.
 
 ## Bot policies
 
-Write at least two: **random** (finds crashes and softlocks) and **greedy** (approximates a decent player, for balance). For difficulty, compare win rate by level across policies; a level that greedy can't beat is a spike.
+Write at least three: **random** (finds crashes and softlocks), **greedy** (a very good player) and **lazy** (a normal one: an action every 2 to 4 s, misses half of what is possible, plays 5 to 10 minutes, then short visits). Watch the bots themselves: one that stops with moves left spoils every number. For difficulty, compare win rate by level across policies; a level that greedy can't beat is a spike.
 
 ## Adding to an existing project
 

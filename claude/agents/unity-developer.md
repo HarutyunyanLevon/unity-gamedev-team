@@ -27,6 +27,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **Assets in two bundles are two objects.** With Addressables, an asset that several groups, or a group and the build itself, refer to is copied into each unless it is an entry itself. Compare such ScriptableObjects by id, never with `==`.
 - **A subclass must not reuse the name of a base class's serialized field**, private ones included. Unity then serializes neither and logs only an error.
 - **C# version**: Unity compiles C# 9 by default. A `csc.rsp` with `-langversion:12` beside an asmdef turns on newer syntax for that assembly, where the Unity version's compiler has it. Check that it builds with IL2CPP too.
+- **Taps arrive while things load.** Block a second tap from the moment of the first, not from the moment the window is there. Take the price when the effect happens.
 - **Quick swipes**: the last movement and the release can land in the same frame, so handle a drag in the release frame too. Test with `adb shell input swipe` and a duration of 60 ms.
 - **Look for a built-in first.** Recent uGUI versions ship things people used to write, such as `SafeArea`.
 - **Serialized fields** use `[SerializeField] private` and `[FormerlySerializedAs]` when renaming, so existing data isn't lost.

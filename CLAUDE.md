@@ -8,6 +8,7 @@ Target: **Unity**, mobile (Android + iOS) by default, or PC/Steam: see **Platfor
 
 - **The team makes the game.** The main session is the producer (`.claude/agents/game-producer.md`): it plans, briefs, integrates and checks. Features, pictures, sounds, balance and reviews go to the specialists below. `/new-game` builds a game from the idea, `/build-game` continues one.
 - **Agent names not in your list?** Then the session was opened in another folder. Start a general-purpose agent and tell it to read `.claude/agents/<name>.md` in this project and work as that agent. Don't do the work alone instead.
+- **The brief wins** over the "Output" part of an agent or skill. A judge changes nothing in the project, so their report is their reply.
 - **Whoever made it doesn't judge it.** Every agent's work gets a line in `docs/gamedev/TEAM.md`.
 - **One stage at a time.** The project's current stage lives in `docs/gamedev/STAGE.md`. The `stage-ladder` skill defines the stages and what each one requires. Never do work that belongs to a later stage while the current stage's exit criteria are still unmet.
 - **Cheap checks often, one gate per stage.** During a stage, run small focused checks (a skill on one area). At the end of a stage, run one combined `game-review`. Before shipping anything to players, run `release-gate`.

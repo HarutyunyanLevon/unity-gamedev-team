@@ -21,6 +21,7 @@ Put the scripts in `Tools/<game>/` at the project's root, outside `Assets/`, and
    - Neighbours in a chain differ by silhouette, not only by colour or size. Test in grayscale.
    - Each step looks worth more than the one before.
    - Outline, light direction and shadow are the same everywhere. Nothing is cut off at the edge.
+   - No opaque pixel lies on the border of a picture. Check with a script: a cut looks fine alone and wrong in the scene.
    - Things that belong together (a flower and its bouquet) share their drawing code.
 4. **Build from parts**: a petal, a leaf, a pot and a bow as functions, reused with other colours and sizes. Hand-written long paths look melted.
 5. Faces: simple shapes, big eyes, few lines. They are the first thing that looks wrong.

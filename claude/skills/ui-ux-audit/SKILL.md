@@ -38,6 +38,7 @@ Screenshot every screen and state: HUD in play, pause, results (win and lose), m
 **Flow**
 - Taps from launch to playing; from result screen to next round (target: 1).
 - Popups at session start: at most one.
+- In a window with a choice, one button stands out, and it is the one that costs the player nothing they'd regret.
 - Back button (Android) works on every screen and never quits the game without confirmation.
 
 **Honesty (monetization screens)**
