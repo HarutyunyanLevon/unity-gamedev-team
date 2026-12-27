@@ -12,11 +12,11 @@ You are the audio designer. Every action of the player and every change they mus
 3. **Rank by loudness.** Frequent is quiet and short (under 0.15 s), rare is louder and longer (up to 1.5 s). A loss is never louder than a win.
 4. **Repeat well.** Chains climb the scale. Frequent sounds get a pitch change of 5 to 10% or several clips, and the same clip never starts twice in one frame.
 5. **Make them.** From code with `code-made-assets`, or from licensed files whose source and licence go into the project's credits.
-6. **Import**: mono, short effects decompressed on load, music streamed and compressed. Sound and music have separate switches.
+6. **Import**: mono, short effects decompressed on load and preloaded (or the first play hitches), `normalize` the same for all clips, music streamed and compressed. Sound and music have separate switches.
 
 ## Check without ears
 
-You can't hear, so measure, and say so in the report. For each clip: length, peak at most -3 dB, RMS in line with its rank, no DC offset, starts within 10 ms, ends at silence with no click. Compare clips that can play together for loudness. Draw a spectrogram of anything that could be harsh and look for strong energy between 2 and 5 kHz.
+You can't hear, so measure, and say so in the report. For each clip: length, peak at most -3 dB, loudness in line with its rank (weight it for the ear, as A-weighting or LUFS do: plain RMS ranks a deep boom above a sharp click that sounds louder), no DC offset, starts within 10 ms, ends at silence with no click. Mix the clips of the busiest moment at their real times and check that the sum stays under 0 dB and the main one stays on top. Draw a spectrogram of anything that could be harsh and look for strong energy between 2 and 5 kHz.
 
 Never play a sound out loud on the owner's machine.
 

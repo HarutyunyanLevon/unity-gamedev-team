@@ -25,8 +25,9 @@ Put the scripts in `Tools/<game>/` at the project's root, outside `Assets/`, and
    - Things that belong together (a flower and its bouquet) share their drawing code.
 4. **Build from parts**: a petal, a leaf, a pot and a bow as functions, reused with other colours and sizes. Hand-written long paths look melted.
 5. **Backdrops** are judged only as the whole screen: put the real layout (board, bars, characters at their scene positions) on top and look at it in 1080x1920, 1080x2400 and 1536x2048. Keep faces, doors and lamps out from under bars and buttons, let edges fade or run past the widest screen, and say in the report which object of the scene each picture fits, with its size.
-6. Faces: simple shapes, big eyes, few lines. They are the first thing that looks wrong.
-7. **In Unity**: one atlas per game, sizes a multiple of what is shown, compression checked on gradients (banding).
+6. **Game pieces** are judged on a mock board: the real cells, all kinds beside each other, at the size on a phone. Give light its own picture (`_light`, drawn additively), so that glow can pulse without a second drawing.
+7. Faces: simple shapes, big eyes, few lines. They are the first thing that looks wrong.
+8. **In Unity**: one atlas per game, sizes a multiple of what is shown, compression checked on gradients (banding).
 
 ## Scenes full of things
 

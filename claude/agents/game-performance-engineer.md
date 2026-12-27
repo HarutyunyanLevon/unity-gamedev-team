@@ -26,10 +26,10 @@ Much can be found before there is a phone. Compile rules that don't reference Un
 - **Hidden garbage**: a lambda that captures anything allocates each time its method starts, also on the path that never uses it; LINQ and `ToList` on empty lists; iterators. A simulation with fixed steps multiplies it by the steps per frame.
 - **Text**: TextMesh Pro's `SetText` rebuilds even if the text is the same. Keep the last value. Moving elements get their own canvas.
 - **Saving during play**: a save marked dirty by every small event writes a file every second on the main thread.
-- **GPU**: HDR without post-processing costs a full-screen copy; overdraw from transparent sprites and particles, full-screen post effects, high resolution (consider render scale at 0.7–0.85 on low tier), real-time shadows, unbatched draw calls.
+- **GPU**: HDR without post-processing costs a full-screen copy; overdraw from transparent sprites and particles, full-screen post effects, high resolution (consider render scale at 0.7–0.85 on low tier), real-time shadows, unbatched draw calls. Sprites batch only while neighbours in the order share material and texture: carry per-piece values in the vertex colour, not in own materials, and draw one pass per material. Big glows and rings cost their whole square, also where it is empty: add up the screens they cover at the peak.
 - **Memory**: uncompressed textures (use ASTC on mobile), oversized atlases, audio loaded as decompressed, leaked Addressables handles.
 - **Heat**: uncapped frame rate (set `Application.targetFrameRate` deliberately), work every frame that could be event-driven.
-- **Loading**: sounds without preload, which load at their first play; synchronous scene loads, huge Resources folder, shader compilation at first use (warm up shader variants).
+- **Loading**: sounds without preload, which load at their first play; synchronous scene loads, huge Resources folder, shader compilation at first use (draw every effect material once behind the loading curtain).
 
 Hand off: if Unity plugin skills are installed, use `unity-perf:unity-performance`, `unity-perf:csharp-zero-gc`, `unity:optimize-audio`, `unity:optimize-text-mesh-pro`, `unity:manage-sprite-atlas` for their areas. For device-matrix issues use `mobile-device-check`.
 

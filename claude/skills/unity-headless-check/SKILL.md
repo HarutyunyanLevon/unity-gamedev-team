@@ -23,12 +23,15 @@ Keep the copy for the whole piece of work, commit and push from it, and never sy
 |---|---|---|
 | Rules without Unity | If the rules asmdef has `noEngineReferences`, compile it and its tests with a small `.csproj` outside the project and run `dotnet test` | seconds |
 | All code compiles, without Unity | `dotnet build` with `reference/View.csproj` (usage inside), once as Editor and once as player. Also works for agents that may not start Unity | seconds |
+| Shaders | an editor method that renders the material to a picture, and `ShaderUtil` / `ShaderData.Pass.CompileVariant` for GLES3 and Vulkan. Unity shows no shader error in a normal test run | a minute |
 | Compile | `Unity -batchmode -nographics -quit -projectPath <p> -logFile <log>`, then search the log for `error CS` | under a minute |
 | EditMode tests | `-batchmode -nographics -runTests -testPlatform EditMode -testResults <xml>` | minutes |
 | Whole app | PlayMode test, below | about a minute |
 
 - Never pass `-quit` together with `-runTests`: the Editor may quit before the tests run.
-- Give every run a time limit. A hung Editor writes nothing.
+- Give every run a time limit, but not a short one: a hung Editor writes nothing, and neither does a healthy EditMode run for up to ten minutes.
+- Build test projects by themselves too. One wrong call in any test assembly, also another game's, stops every run, and Unity's NUnit (3.5) lacks calls that newer ones have.
+- After a run look at `git status`: Unity rewrites settings files (`ProjectSettings`, the URP assets) on its own. Put them back, don't commit them.
 - Check first that no Editor has the project open, and stop only an Editor that you started.
 
 ## 2. Play the whole app in one PlayMode test
@@ -37,7 +40,7 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 
 - **Silent**: `AudioListener.volume = 0` in `SetUp`, put back in `TearDown`. The run is on somebody's own machine. Emulators start with `-no-audio`.
 - Wait for a condition with a time limit, never for a fixed time alone.
-- Move the player's save away before the test and put it back after it, also when it fails.
+- Give the test a save folder of its own (one static `Folder` that all save code uses, set to `<project>/Temp/TestSave` in `SetUp`). Never move the owner's save aside: all copies of a project share one `persistentDataPath`, and two runs at once lose it.
 - A project that sets `EditorSceneManager.playModeStartScene` must clear it when the active scene's name starts with `InitTestScene` (listen to `sceneSaved`). Otherwise the test runner never starts and the run hangs without a message.
 
 ## 3. Take screenshots, then look at them
@@ -49,6 +52,8 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 3. `Canvas.ForceUpdateCanvases()`, `camera.Render()`, `ReadPixels`, save as PNG, and put everything back.
 
 Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. Put the pictures on one contact sheet and open it. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
+
+File names that differ only in upper and lower case overwrite each other on Windows.
 
 Shoot one screen at several moments (0.1, 0.5, 2, 4 s) when something looks wrong once.
 
@@ -76,6 +81,7 @@ In the Editor, Addressables load straight from the asset database and nothing is
 - An x86_64 image from Android 11 on also runs ARM64 builds. A development build can crash in the emulator's Vulkan driver (`vulkan.ranchu.so`); start it with OpenGL: `adb shell "am start -n <package>/com.unity3d.player.UnityPlayerGameActivity -e unity -force-gles31"`.
 - Turn on a notch before you start the game: `adb shell cmd overlay enable com.android.internal.display.cutout.emulation.tall`. Turn off Android's full screen notice: `adb shell settings put secure immersive_mode_confirmations confirmed`.
 - Look at states that a fresh save never shows: a timer beside a number, no lives, long numbers. That is where labels collide.
+- If adb reports "daemon not running" or "offline" again and again, another adb version (the open Editor's) fights over the port: set `ANDROID_ADB_SERVER_PORT=5038` for yours.
 - `adb exec-out screencap -p` takes the picture, `adb shell input tap` and `input swipe` play.
 - Search `adb logcat -s Unity` for `E Unity`. **"Could not produce class with ID n"** means an engine component was left out of the build. If Addressables' `link.xml` lists it, look up its module in `<Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/modules.asset`: every module it depends on must be allowed by the packages in the manifest. For example, `SpriteMask` needs `com.unity.modules.tilemap`, and nothing warns you in the Editor.
 
