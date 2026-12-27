@@ -1,0 +1,2 @@
+# Scripts must run in bash after a checkout on Windows too
+*.sh text eol=lf
