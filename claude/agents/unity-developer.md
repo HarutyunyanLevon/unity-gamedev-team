@@ -29,6 +29,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **C# version**: Unity compiles C# 9 by default. A `csc.rsp` with `-langversion:12` beside an asmdef turns on newer syntax for that assembly, where the Unity version's compiler has it. Check that it builds with IL2CPP too.
 - **Taps arrive while things load.** Block a second tap from the moment of the first, not from the moment the window is there. Take the price when the effect happens.
 - **Quick swipes**: the last movement and the release can land in the same frame, so handle a drag in the release frame too. Test with `adb shell input swipe` and a duration of 60 ms.
+- **A picture that can be dragged and pinched**: decide tap or drag by distance in dp and by time, a second finger cancels the tap, zoom keeps the point between the fingers in place, the edges hold at every zoom and screen shape, and a finger that starts on the UI moves nothing. The maths goes in plain C# with tests. In the Editor the mouse wheel zooms.
 - **Look for a built-in first.** Recent uGUI versions ship things people used to write, such as `SafeArea`.
 - **Serialized fields** use `[SerializeField] private` and `[FormerlySerializedAs]` when renaming, so existing data isn't lost.
 - **Loops that run every frame**: `foreach` over an interface such as `IReadOnlyList` makes garbage in Unity, even where .NET 8 shows none. Use an index or the concrete type.

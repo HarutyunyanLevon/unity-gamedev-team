@@ -28,6 +28,7 @@ You built none of it and change nothing. Read the design, then the code of the r
 - **Refusals**: every "no" must be visible where the player looks, say why, and go away when its reason is gone.
 - **Hints and tutorials** that suggest something harmful, or something no longer possible.
 - **Old saves** with a newer config.
+- **Unfair searches**: a thing under the HUD at every zoom, covered by another, too small for a finger, or one of two that both fit the list while only one counts; tapping everywhere wins.
 - **Dead ends**: a full board, no legal move, no energy and no coins at once, an order nobody can fill.
 - **Lifetime**: events never unsubscribed, tasks and tweens that go on after the scene is gone, handles never released, static state left from the last run.
 - **Tests that can't fail**: they repeat the code's own numbers or check nothing.

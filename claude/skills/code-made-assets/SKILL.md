@@ -28,6 +28,17 @@ Put the scripts in `Tools/<game>/` at the project's root, outside `Assets/`, and
 6. Faces: simple shapes, big eyes, few lines. They are the first thing that looks wrong.
 7. **In Unity**: one atlas per game, sizes a multiple of what is shown, compression checked on gradients (banding).
 
+## Scenes full of things
+
+For games where the player searches a picture. `reference/scene.js` (test: `scene.test.js`) puts a scene together from parts, cuts it into layers for Unity with their places in `scene.json`, and measures how well each thing can be found.
+
+- **The picture is the game.** Draw one corner at final quality and show the owner before anything else is built on it.
+- Everything the player can tap is its own layer, with real picture under it, because it leaves the scene when found. Everything else is joined.
+- Fill with families of parts in many colours, sizes and turns. Place things where they would lie in life, with contact shadows, and hide them by overlap, by a similar colour or by a similar shape, never by making them unreadable.
+- Look at the scene at the widest zoom and at the closest. At the widest it must read as a place, at the closest as things. Large scenes need tiles or several textures: check the size limit of the oldest phone.
+- The numbers sort things from easy to hard; they don't replace looking. A thing marked "hard to see" is moved, recoloured or taken off the list.
+- Two things that fit the same word or picture on the list must both count, or one goes.
+
 ## Sounds
 
 Python's standard library is enough: `wave`, `struct`, `math`.

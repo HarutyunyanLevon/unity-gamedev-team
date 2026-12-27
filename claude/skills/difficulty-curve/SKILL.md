@@ -25,7 +25,7 @@ A healthy mobile curve is a **sawtooth that trends upward**: a few levels build 
 
 ## 3. Find the cause of each problem level
 
-Difficulty comes from: required precision/speed, number of simultaneous threats, resources available (moves, time, HP), randomness, and knowledge needed (new mechanic). Name which one makes the level hard. New mechanic + harder numbers in the same level is a classic spike: separate them.
+Difficulty comes from: required precision/speed, number of simultaneous threats, resources available (moves, time, HP), randomness, and knowledge needed (new mechanic). In a searching game: how much of the thing is visible, its contrast, its size on the phone, look-alikes near it, how far from where the player is looking, and whether the list shows a picture, a silhouette or a word. Name which one makes the level hard. New mechanic + harder numbers in the same level is a classic spike: separate them.
 
 ## 4. Adjust
 

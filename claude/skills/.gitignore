@@ -1,0 +1,2 @@
+# Unity ignore files usually leave out *.csproj, but the skills need theirs
+!*.csproj
