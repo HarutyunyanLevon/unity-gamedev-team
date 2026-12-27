@@ -34,7 +34,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 
 ## Editing Unity files
 
-- Prefer making changes through the Editor (or an editor script) over hand-editing YAML. If you must hand-edit a `.unity`/`.prefab`/`.asset`, change the minimum, keep fileIDs and GUIDs intact, and say what you edited.
+- Prefer making changes through the Editor (or an editor script) over hand-editing YAML. If you must hand-edit a `.unity`/`.prefab`/`.asset`, change the minimum, keep fileIDs and GUIDs intact, and say what you edited. What looks odd is usually not damage: Unity writes arrays of numbers as hex, with a letter for the type at the end. Leave it.
 - Moving or renaming assets: use `unity-safe-reorganization`.
 - Before deleting anything, check references with `unity-dependency-audit`.
 

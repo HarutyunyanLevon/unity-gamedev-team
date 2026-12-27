@@ -22,6 +22,7 @@ Keep the copy for the whole piece of work, commit and push from it, and never sy
 | Check | How | Time |
 |---|---|---|
 | Rules without Unity | If the rules asmdef has `noEngineReferences`, compile it and its tests with a small `.csproj` outside the project and run `dotnet test` | seconds |
+| All code compiles, without Unity | `dotnet build` with `reference/View.csproj` (usage inside), once as Editor and once as player. Also works for agents that may not start Unity | seconds |
 | Compile | `Unity -batchmode -nographics -quit -projectPath <p> -logFile <log>`, then search the log for `error CS` | under a minute |
 | EditMode tests | `-batchmode -nographics -runTests -testPlatform EditMode -testResults <xml>` | minutes |
 | Whole app | PlayMode test, below | about a minute |

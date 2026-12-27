@@ -16,6 +16,8 @@ Write `docs/gamedev/ART_DIRECTION.md`:
 - **UI style**: fonts (max 2), button styles, panel style, iconography.
 - **Effects style**: how particles, flashes and trails look and their colour rules.
 
+No such file, but a game that already has a look? Write it down from the shipped art first (palette, outline, light, shadow, fonts), half a page, and obey it.
+
 Ask the owner to pick between 2–3 directions when the look isn't decided. That's a taste decision.
 
 ## Review assets against it

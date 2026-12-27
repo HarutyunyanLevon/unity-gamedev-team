@@ -29,7 +29,8 @@ Report: at most 20 lines: files changed, results of the checks, decisions you ma
 ```
 
 - **One writer per folder.** Run agents in parallel only when their folders differ. Shared code has one writer at a time.
-- **One runner of Unity.** Only you start Unity, on one copy of the project. Agents check rules with plain `dotnet test` and leave Unity runs to you.
+- **A scratch folder each.** Name one in every brief. Two agents in one folder overwrite each other's scripts.
+- **One runner of Unity.** Only you start Unity, on one copy of the project, when no agent writes in it. Agents check rules with plain `dotnet test`, compile the rest with `reference/View.csproj` of `unity-headless-check`, and leave Unity runs to you.
 - **The judge never made it.** Work is reviewed by a fresh agent, with read-only access and one lens.
 - **Three to five agents a phase.** More cost more to brief and merge than they save. A change of a few lines needs none.
 
