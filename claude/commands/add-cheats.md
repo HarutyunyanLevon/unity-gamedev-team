@@ -3,7 +3,7 @@ description: Add dev-only debug cheats across the whole game, or to one system, 
 argument-hint: "[empty for a full sweep | a system, e.g. 'economy' or 'daily rewards']"
 ---
 
-Act as the `unity-developer` agent and follow the `debug-cheats` skill.
+Give this to a `unity-developer` agent that follows the `debug-cheats` skill, then check the result yourself.
 
 Scope (empty means sweep every system): $ARGUMENTS
 

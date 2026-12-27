@@ -5,7 +5,17 @@ description: Use to verify Unity work without a person at the Editor - batch-mod
 
 # Unity Headless Check
 
-"It compiles" says nothing about a scene. This is how to see the game run when nobody is there to press Play. If the Editor is open with this project, use `unity:unity-pipeline` instead: batch mode can't open a project twice.
+"It compiles" says nothing about a scene. This is how to see the game run when nobody is there to press Play. Batch mode can't open a project twice, so when the owner's Editor has it open, work on a copy.
+
+`reference/unity.sh` does the starting, waiting and reading of results:
+
+```bash
+unity.sh copy   <project> <copy>             # a clone plus the Library, so the first start is quick
+unity.sh test   <copy> EditMode PlayMode     # counts, and the message of each failed test
+unity.sh method <copy> Builder.Android       # an editor method, such as a build
+```
+
+Keep the copy for the whole piece of work, commit and push from it, and never sync by copying files into the owner's folder. Give long runs to the background.
 
 ## 1. Cheap first
 
@@ -24,6 +34,7 @@ description: Use to verify Unity work without a person at the Editor - batch-mod
 
 Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): hub, every window, start a level, make moves, use boosters, lose, continue, win, collect, back to the hub. Reach the end states with the game's cheats. Unexpected errors in the log fail the test on their own, which is most of its value.
 
+- **Silent**: `AudioListener.volume = 0` in `SetUp`, put back in `TearDown`. The run is on somebody's own machine. Emulators start with `-no-audio`.
 - Wait for a condition with a time limit, never for a fixed time alone.
 - Move the player's save away before the test and put it back after it, also when it fails.
 - A project that sets `EditorSceneManager.playModeStartScene` must clear it when the active scene's name starts with `InitTestScene` (listen to `sceneSaved`). Otherwise the test runner never starts and the run hangs without a message.

@@ -36,7 +36,11 @@ If you cannot run the game, say so at the top of the review and mark findings th
 | Tech health | Frame time, GC, load time, crashes, save robustness, project structure | `unity-profiling`, `unity-project-audit` |
 | Business | Monetization fits the fantasy? Ads placed at natural breaks? Analytics answer real questions? | `game-monetization-manager` |
 
-Delegate a lens to its specialist only when that lens looks like the biggest risk. Otherwise do a short pass yourself.
+Whoever built it doesn't judge it. Give each lens the stage calls for to a fresh agent of that specialist, read-only, in parallel, with the screenshots, the design and the last review. Combine small lenses into one agent. Do a lens yourself only if you had no part in the work.
+
+Turn soft questions into ones with an answer: not "is it juicy?" but "does every tap show something within 100 ms, and which don't?".
+
+Then check every blocker and major yourself, in the code or on the screen, before it enters the report. Reviewers are often wrong with confidence. Write down how many you threw out.
 
 ## Step 4: Rank and write
 
@@ -72,4 +76,5 @@ Then update `STAGE.md` exit criteria with the evidence.
 
 - At most **3 top items**. A review with 40 equal-weight bullets is not a review.
 - Always include "What's working" so fixes don't break the good parts.
+- A finding that comes back three times needs another approach, or a cut that the owner agrees to.
 - Don't fix things during the review. The review decides; the producer schedules the fixes.

@@ -29,6 +29,9 @@ For each asset or screen: does it follow palette, shape language and rendering r
 - AI-generated assets are allowed as raw material only. Every one must be corrected to the palette, cleaned of artefacts, and made consistent with neighbours. Run `non-slop` on anything that looks generated.
 - Store art comes from the game's real art (`store-art-aso`).
 
+- Pictures drawn by code: make them yourself with `code-made-assets`. Match the app's existing games first, show one family before drawing the rest, and leave the scripts in `Tools/`.
+- Look at every picture you make or judge, on the real background and at phone size. Never pass one you have not opened.
+
 ## Output
 
 Either `ART_DIRECTION.md` (new direction) or an art review report listing each asset or screen, what breaks the direction, and the fix, ranked by how visible it is to players.

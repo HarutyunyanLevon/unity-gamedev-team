@@ -14,6 +14,10 @@ The stage decides how much rigor a request deserves. Polishing particle effects 
 
 Evidence for inference: is there a `CONCEPT.md` or a Dreamer design pack in `docs/design/` (which meets the Concept exit criteria; see `dreamer-bridge`)? Is the core verb playable? How many levels/content units exist? Are there store builds, SDKs, analytics? Any release tags or store listings?
 
+**An app with several games** has a stage for the app and one per game. `STAGE.md` gets a section for each game. The app's stage is about what the games share; a new game starts at 0 even when the app is further.
+
+**A project without outside players** (portfolio, solo, a jam): the owner's own playing counts as the playtest, and stages 4 to 6 apply only if the owner plans to release. Write that in `STAGE.md` once, so that nobody asks for it again.
+
 ## The stages
 
 | # | Stage | Question it answers | Exit criteria |
@@ -40,7 +44,8 @@ Evidence for inference: is there a `CONCEPT.md` or a Dreamer design pack in `doc
 
 ## Rules
 
-- **Don't work ahead.** If asked for later-stage work (for example monetization in stage 1), say which stage it belongs to and offer the current stage's next step. Do it anyway only if the owner insists, and log that in `DECISIONS.md`.
+- **Don't work ahead on your own.** If the owner asks for later-stage work, do it, and log it in `DECISIONS.md` with one line on what it skips. Their scope wins.
+- **A list nobody checks is worse than none.** If `STAGE.md` still says "not reviewed" when work on the next game starts, run the review first.
 - **Don't skip gates.** Moving up a stage requires its exit criteria to be met with evidence, or an explicit owner waiver logged in `DECISIONS.md`.
 - **Going down is allowed.** If a slice review shows the core verb isn't fun, the stage returns to Prototype. Say so plainly.
 

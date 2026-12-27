@@ -2,7 +2,7 @@
 
 A team of Claude Code agents, skills and commands for building **Unity games**, from concept to live ops. Mobile (Android + iOS) by default, or PC/Steam: put `Platform: pc-steam` in the game project's `CLAUDE.md` (outside the team block).
 
-**11 agents · 29 skills · 4 commands**, organized around a stage pipeline: one stage at a time, cheap checks often, one gate per stage.
+**12 agents · 30 skills · 5 commands.** The main session is the producer. It briefs the specialists, puts their work together and lets a fresh agent judge it. Stages decide how much checking a piece of work needs.
 
 ## Install into a game project
 
@@ -17,7 +17,11 @@ The team lives in `claude/` in this repo. The installer copies it into your game
 ./install.sh /path/to/MyGame
 ```
 
-Re-running is safe: files you edited in the game project are kept (pass `-Force` / `--force` to overwrite). Then open Claude Code in the game project and run `/stage` or `/build-game`.
+Run it again after changing the team: files that still are as the team once had them are updated or removed, files you edited in the game project are kept (`-Force` / `--force` overwrites them). It needs git, and this repo as a clone.
+
+Then open Claude Code **in the game project's folder**, so that it finds the agents, and run `/new-game` or `/build-game`. In a session opened elsewhere, `/add-dir <project>` loads them too; without that, the producer starts general agents that read the files.
+
+`docs/gamedev/TEAM.md` in the project records which agent did what, so you can see how much the team really made.
 
 Manual install: copy `claude/` to `<project>/.claude/` and paste `CLAUDE.md` into the project's `CLAUDE.md`.
 
@@ -29,6 +33,7 @@ Optional: if the Unity plugin skills (`unity:*`, `unity-perf:*`) are installed, 
 
 | Command | What it does |
 |---|---|
+| `/new-game <idea>` | A whole game: design with the owner, contract, parallel build, feel pass, independent judges, fixes, real build |
 | `/build-game [focus]` | The producer runs the current stage: plans, delegates, verifies, and runs the gate when ready |
 | `/review-game [lens]` | One combined review of the whole game at its current stage |
 | `/stage [n] [reason]` | Show the stage and its exit criteria, or set it by hand |
@@ -42,12 +47,13 @@ Optional: if the Unity plugin skills (`unity:*`, `unity-perf:*`) are installed, 
 
 | Agent | Use for |
 |---|---|
-| `game-producer` | Driving the build end to end, planning, delegating, gating |
+| `game-producer` | The main session's role: planning, briefing, integrating, checking |
 | `unity-developer` | Gameplay code, scenes, prefabs, editor tooling |
 | `game-systems-designer` | Mechanics, loops, progression, economy, difficulty |
 | `game-ui-ux-designer` | HUD, menus, onboarding, store and reward screens |
 | `game-feel-designer` | Input response, juice, impact, audio and haptic feedback |
-| `game-art-director` | Visual direction and consistency |
+| `game-art-director` | Visual direction, consistency, pictures drawn by code |
+| `game-audio-designer` | Sound list, synthesized clips, loudness, variation |
 | `game-performance-engineer` | Frame rate, memory, heat, load time, build size |
 | `game-qa-analyst` | Bugs, exploratory testing, playtests, regressions |
 | `game-monetization-manager` | IAP catalog, ads plan, offers, pricing |
@@ -60,8 +66,8 @@ Optional: if the Unity plugin skills (`unity:*`, `unity-perf:*`) are installed, 
 |---|---|
 | Pipeline | `stage-ladder`, `game-review`, `release-gate`, `dreamer-bridge` |
 | Unity engineering | `unity-project-audit`, `unity-safe-reorganization`, `unity-dependency-audit`, `asmdef-layering-check`, `unity-debugging`, `unity-profiling`, `testable-by-design`, `unity-headless-check`, `debug-cheats` |
-| Design and feel | `core-loop-review`, `ftue-review`, `difficulty-curve`, `economy-balance`, `ui-ux-audit`, `non-slop`, `tuning-workbench` |
-| Quality | `regression-check`, `playtest-triage`, `retrospective`, `quality-gauntlet` |
+| Design and feel | `core-loop-review`, `ftue-review`, `difficulty-curve`, `economy-balance`, `ui-ux-audit`, `non-slop`, `tuning-workbench`, `code-made-assets` |
+| Quality | `regression-check`, `playtest-triage`, `retrospective` |
 | Mobile | `store-readiness`, `mobile-device-check`, `ads-mediation-review`, `store-art-aso`, `short-form-video` |
 
 ## Using it with Dreamer

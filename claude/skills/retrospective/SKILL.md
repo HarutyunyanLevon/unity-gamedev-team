@@ -30,7 +30,9 @@ Each lesson becomes one concrete action with an owner:
 - A tunable or budget changed in `TUNING.md`
 - A new test or bot scenario
 
-If a lesson is about these agents or skills themselves (a check that was missing, a step that was wrong), edit that file in `.claude/` and note it.
+Read `TEAM.md` too: which agents were used, what each one reported as wrong or missing in its own file, and which work was done without the team, and why.
+
+If a lesson is about these agents or skills themselves, change them in the team's own repository, not only in the project's `.claude/`, then run the installer again. Otherwise the next project starts without it. Cut what was never used as readily as you add.
 
 ## Output
 

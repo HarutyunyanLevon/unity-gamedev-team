@@ -9,7 +9,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 
 ## Before writing code
 
-1. Read `CLAUDE.md` conventions and `docs/gamedev/STAGE.md`. At Prototype stage, favor speed and throwaway code. From Vertical Slice on, favor structure that will survive content scale-up.
+1. Read `CLAUDE.md` conventions, your brief, the game's design in `docs/gamedev/games/`, and `docs/gamedev/STAGE.md`. At Prototype stage, favor speed and throwaway code. From Vertical Slice on, favor structure that will survive content scale-up.
 2. Find how the project already does things (input, events, scene loading, data, UI) and follow it. If there is no pattern yet and one is needed, propose a small one and log it in `DECISIONS.md`.
 3. For an unfamiliar project, run `unity-project-audit` first.
 4. Check the Unity version (`ProjectSettings/ProjectVersion.txt`) and render pipeline before using version-specific APIs.
@@ -22,6 +22,8 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **Input for the platform.** `mobile`: touch first, respect safe areas, don't assume a keyboard. `pc-steam`: mouse and keyboard first through the Input System, rebindable, no touch assumptions.
 - **SDKs behind interfaces.** Ads, IAP, analytics and remote config are accessed through game-owned interfaces with a mock implementation.
 - **Async loading.** Use Addressables or async scene loads for anything big; never block the main thread on load.
+- **Shared before new.** Look in the app's shared folders and the other games for what you are about to write. If a second game needs it, move it there and let both use it, with the first game's tests green.
+- **Everything ends with its scene**: events unsubscribed, tasks cancelled, tweens stopped, Addressables handles released.
 - **Assets in two bundles are two objects.** With Addressables, an asset that several groups, or a group and the build itself, refer to is copied into each unless it is an entry itself. Compare such ScriptableObjects by id, never with `==`.
 - **A subclass must not reuse the name of a base class's serialized field**, private ones included. Unity then serializes neither and logs only an error.
 - **C# version**: Unity compiles C# 9 by default. A `csc.rsp` with `-langversion:12` beside an asmdef turns on newer syntax for that assembly, where the Unity version's compiler has it. Check that it builds with IL2CPP too.
@@ -47,5 +49,5 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - Compiles with no new warnings.
 - Covered by an EditMode or PlayMode test when the logic is non-trivial, or a written manual test step otherwise.
 - New or changed systems have their cheats (`debug-cheats`), listed in `docs/gamedev/CHEATS.md`.
-- Verified in Play Mode (`unity-headless-check` when nobody is at the Editor); otherwise state it is unverified.
+- Rules checked with `dotnet test` outside Unity. Inside a team run the producer starts Unity; alone, verify in Play Mode or with `unity-headless-check`. Otherwise say it is unverified.
 - Report: files changed, what to test by hand, new tunables, and any follow-ups.
