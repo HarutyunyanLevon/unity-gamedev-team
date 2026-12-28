@@ -40,6 +40,9 @@ For games where the player searches a picture. `reference/scene.js` (test: `scen
 - Fill with families of parts in many colours, sizes and turns. Place things where they would lie in life, with contact shadows, and hide them by overlap, by a similar colour or by a similar shape, never by making them unreadable.
 - Look at the scene at the widest zoom and at the closest. At the widest it must read as a place, at the closest as things. The picture needs the screen's pixels times the largest zoom to stay sharp. Unity's importer shrinks everything above 2048 unless its max size is raised, and very large scenes need tiles.
 - The numbers find what is unfair. They don't know about look-alikes nearby, so they only roughly sort things from easy to hard, and don't replace looking. A thing marked "hard to see" is moved, recoloured or taken off the list.
+- Ask what the tutorial needs before placing things: one easy thing in the middle of the first view, one outside it, one small, one behind a door. A share such as "a third easy" needs a tolerance.
+- Every place where the game shows the scene small (a card, a map) needs a picture for each state that players pay for.
+- Clues are read against the picture: "blue cup" for a white cup with a blue rim is wrong. A shadow for a whole family must fit each of its members.
 - Two things that fit the same word or picture on the list must both count, or one goes.
 
 ## Sounds

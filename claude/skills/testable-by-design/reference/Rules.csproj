@@ -1,6 +1,7 @@
 <!-- Runs the tests of rules that don't reference Unity in seconds, without Unity. Copy it to a scratch folder:
      dotnet test Rules.csproj -p:Rules="C:/Game/Assets/Games/Chess/Rules" -p:Tests="C:/Game/Assets/Games/Chess/Rules.Tests" -p:Shared="C:/Game/Assets/Core/Plain"
      Tests that load Unity assets don't compile here: name them in Skip, such as -p:Skip=ContentTests.cs
+     Unity's NUnit is 3.5 and one newer call stops every Unity run. So build once (it can't run) with: dotnet build Rules.csproj -p:NUnit=3.5.0 ...
      .NET 8 knows methods that Unity lacks. So build once more with Unity's API: dotnet build Rules.csproj -p:Api=netstandard2.1 ... -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -13,7 +14,8 @@
     <Compile Include="$(Shared)/**/*.cs" Condition="'$(Shared)' != ''" />
     <Compile Include="$(Tests)/**/*.cs" Exclude="$(Tests)/**/$(Skip)" Condition="'$(Skip)' != ''" />
     <Compile Include="$(Tests)/**/*.cs" Condition="'$(Skip)' == ''" />
-    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" Condition="'$(NUnit)' == ''" />
+    <PackageReference Include="NUnit" Version="$(NUnit)" Condition="'$(NUnit)' != ''" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
   </ItemGroup>

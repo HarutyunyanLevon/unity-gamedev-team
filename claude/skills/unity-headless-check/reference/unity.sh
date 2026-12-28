@@ -3,6 +3,7 @@
 #   unity.sh copy   <project> <copy>            copy of a project whose Editor is open: a clone, plus its Library
 #   unity.sh test   <copy> EditMode|PlayMode... results of each run, failed tests with their message
 #   unity.sh method <copy> Class.Method         an editor method, such as a build
+# FILTER = only tests whose full name matches, such as FILTER=HiddenTest
 # UNITY = path of the Unity program. Without it, the version the project names is searched where Unity Hub installs.
 set -uo pipefail
 cmd="${1:?copy, test or method}"; project="${2:?project folder}"; shift 2
@@ -50,7 +51,7 @@ case "$cmd" in
   test)
     for mode in "$@"; do
       xml="$project/Logs/$mode.xml"; : > "$xml"   # so that an old result is never read
-      run "$project/Logs/$mode.log" -runTests -testPlatform "$mode" -testResults "$(native "$xml")" || failed=1
+      run "$project/Logs/$mode.log" -runTests -testPlatform "$mode" -testResults "$(native "$xml")" ${FILTER:+-testFilter "$FILTER"} || failed=1
       "$py" - "$(native "$xml")" "$mode" <<'PY' || failed=1
 import sys, xml.etree.ElementTree as E
 try: run = E.parse(sys.argv[1]).getroot()
@@ -62,6 +63,7 @@ sys.exit(run.get('failed') != '0' or run.get('total') == '0')
 PY
     done;;
   method)
+    case "$unity" in *\(*) echo "Unity's path has brackets, so Android builds fail: set UNITY to Unity.exe through a folder link" >&2;; esac
     run "$project/Logs/method.log" -quit -executeMethod "${1:?Class.Method}" || failed=1
     grep -A8 -m1 -E "^[A-Za-z.]*Exception" "$project/Logs/method.log";;
   *) echo "copy, test or method" >&2; exit 1;;

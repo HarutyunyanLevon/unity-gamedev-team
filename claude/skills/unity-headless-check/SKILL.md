@@ -30,7 +30,7 @@ Keep the copy for the whole piece of work, commit and push from it, and never sy
 
 - Never pass `-quit` together with `-runTests`: the Editor may quit before the tests run.
 - Give every run a time limit, but not a short one: a hung Editor writes nothing, and neither does a healthy EditMode run for up to ten minutes.
-- Build test projects by themselves too. One wrong call in any test assembly, also another game's, stops every run, and Unity's NUnit (3.5) lacks calls that newer ones have.
+- Build test projects by themselves too. One wrong call in any test assembly, also another game's, stops every run, and Unity's NUnit (3.5) lacks calls that newer ones have (`AnyOf`). It also compares lists inside a tuple by reference: assert each list by itself.
 - After a run look at `git status`: Unity rewrites settings files (`ProjectSettings`, the URP assets) on its own. Put them back, don't commit them.
 - Check first that no Editor has the project open, and stop only an Editor that you started.
 
@@ -51,7 +51,9 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 2. Switch the root overlay canvases to `ScreenSpaceCamera` with that camera for the shot.
 3. `Canvas.ForceUpdateCanvases()`, `camera.Render()`, `ReadPixels`, save as PNG, and put everything back.
 
-Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. Put the pictures on one contact sheet and open it. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
+Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. Put the pictures on one contact sheet and open it. A cut-off run leaves `Assets/InitTestScene*.unity` behind: delete it. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
+
+The shot changes the canvases and the screen's size: wait a frame before you use a screen position again, and take every picture through the same helper, or it shows the small test window instead of a phone.
 
 File names that differ only in upper and lower case overwrite each other on Windows.
 
@@ -81,6 +83,8 @@ In the Editor, Addressables load straight from the asset database and nothing is
 - An x86_64 image from Android 11 on also runs ARM64 builds. A development build can crash in the emulator's Vulkan driver (`vulkan.ranchu.so`); start it with OpenGL: `adb shell "am start -n <package>/com.unity3d.player.UnityPlayerGameActivity -e unity -force-gles31"`.
 - Turn on a notch before you start the game: `adb shell cmd overlay enable com.android.internal.display.cutout.emulation.tall`. Turn off Android's full screen notice: `adb shell settings put secure immersive_mode_confirmations confirmed`.
 - Look at states that a fresh save never shows: a timer beside a number, no lives, long numbers. That is where labels collide.
+- Close the app in the middle of a level and start it again: does it go on there?
+- The first story lines and tips are often longer than in the test's sizes: read them all.
 - If adb reports "daemon not running" or "offline" again and again, another adb version (the open Editor's) fights over the port: set `ANDROID_ADB_SERVER_PORT=5038` for yours.
 - `adb exec-out screencap -p` takes the picture, `adb shell input tap` and `input swipe` play.
 - Search `adb logcat -s Unity` for `E Unity`. **"Could not produce class with ID n"** means an engine component was left out of the build. If Addressables' `link.xml` lists it, look up its module in `<Unity>/Editor/Data/PlaybackEngines/AndroidPlayer/modules.asset`: every module it depends on must be allowed by the packages in the manifest. For example, `SpriteMask` needs `com.unity.modules.tilemap`, and nothing warns you in the Editor.
