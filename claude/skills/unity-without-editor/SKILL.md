@@ -17,7 +17,7 @@ python check.py <project> [file or folder ...]                     # metas, guid
 python preview.py <project> <prefab or scene> out.png 1080x2400    # a window roughly as Unity draws it
 ```
 
-Run `check.py` after every pull too: a commit in which `.meta` files got new guids silences sounds and empties pictures without one error in the log.
+Without a folder `check.py` looks only at files that git shows as changed; name `Assets` for all. Run it like that after every pull too: a commit in which `.meta` files got new guids silences sounds and empties pictures without one error in the log.
 
 Run `asm.py` as Editor and as player. Run all three before you hand over.
 

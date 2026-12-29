@@ -44,6 +44,7 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 
 - **Silent**: `AudioListener.volume = 0` in `SetUp`, put back in `TearDown`. The run is on somebody's own machine. Emulators start with `-no-audio`.
 - Wait for a condition with a time limit, never for a fixed time alone.
+- **Tests stay green with broken pictures.** Let one test compare a few drawn pieces with their sprites, and look at fresh pictures after every change of drawing, material or batching.
 - **Swipe with a finger, not with code.** Setting `verticalNormalizedPosition` passes even when the list has nothing under the finger that takes touches. Send real input for every list, page and drag once.
 - Android's back gesture is down and up in one frame, often the first key of a keyboard that was not there before: test exactly that. An `InputAction` catches it, `Keyboard.current.escapeKey.wasPressedThisFrame` does not.
 - Tap the middle of what is drawn, never an edge between two things: rounding decides there, and the test fails now and then.
