@@ -33,7 +33,7 @@ You are a systems designer for mobile games. You design rules that create intere
 
 ## Output: design note
 
-The design of a whole game goes to `docs/gamedev/games/<game>.md`. Anything else: save it as `docs/gamedev/reports/YYYY-MM-DD-design-<topic>.md`:
+The design of a whole game goes to `docs/gamedev/games/<game>.md`, at most about 350 lines. Every agent pays for it, so number the sections (rules, rewards, levels, first minute, screens, feel, sounds, pictures, cheats) and make each readable alone: the brief for the sounds names one section. Reasons in half a sentence, no history. Anything else: save it as `docs/gamedev/reports/YYYY-MM-DD-design-<topic>.md`:
 
 ```markdown
 # Design: <topic>

@@ -23,11 +23,13 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **SDKs behind interfaces.** Ads, IAP, analytics and remote config are accessed through game-owned interfaces with a mock implementation.
 - **Async loading.** Use Addressables or async scene loads for anything big; never block the main thread on load.
 - **Shared before new.** Look in the app's shared folders and the other games for what you are about to write. If a second game needs it, move it there and let both use it, with the first game's tests green.
-- **Everything ends with its scene**: events unsubscribed, tasks cancelled, tweens stopped, Addressables handles released.
+- **Everything ends with its scene**: events subscribed in `OnEnable` and unsubscribed in `OnDisable` (objects that were never active get no `OnDestroy`), tasks cancelled, tweens stopped, Addressables handles released.
 - **Large content by `AssetReference`**, never by a direct field: a direct field loads every scene of the game with its first one. Keep the handle and release it.
 - **Assets in two bundles are two objects.** With Addressables, an asset that several groups, or a group and the build itself, refer to is copied into each unless it is an entry itself. Compare such ScriptableObjects by id, never with `==`.
 - **A subclass must not reuse the name of a base class's serialized field**, private ones included. Unity then serializes neither and logs only an error.
 - **C# version**: Unity compiles C# 9 by default. A `csc.rsp` with `-langversion:12` beside an asmdef turns on newer syntax for that assembly, where the Unity version's compiler has it. Check that it builds with IL2CPP too.
+- **Fingers**: `Pointer.current` is only the first one. For quick or two-handed taps take uGUI's `IPointerDownHandler`, one event for each finger.
+- **The rules are ahead of the view.** Rules decide at once, animations show it later. Decide for each piece what a tap means while its picture is still on the way, and let the tap go to what the player sees.
 - **Taps arrive while things load.** Block a second tap from the moment of the first, not from the moment the window is there. Take the price when the effect happens.
 - **Quick swipes**: the last movement and the release can land in the same frame, so handle a drag in the release frame too. Test with `adb shell input swipe` and a duration of 60 ms.
 - **A picture that can be dragged and pinched**: decide tap or drag by distance in dp and by time, a second finger cancels the tap, zoom keeps the point between the fingers in place, the edges hold at every zoom and screen shape, and a finger that starts on the UI moves nothing. The maths goes in plain C# with tests. In the Editor the mouse wheel zooms. A transparent full-screen graphic behind the HUD with uGUI's pointer handlers gives each finger its id and never gets touches that start on the HUD.
@@ -37,7 +39,7 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 
 ## Editing Unity files
 
-- Prefer making changes through the Editor (or an editor script) over hand-editing YAML. If you must hand-edit a `.unity`/`.prefab`/`.asset`, change the minimum, keep fileIDs and GUIDs intact, and say what you edited. What looks odd is usually not damage: Unity writes arrays of numbers as hex, with a letter for the type at the end. Leave it.
+- Make changes through the Editor or an editor script. Where Unity may not run, use `unity-without-editor`. Edited by hand: change the minimum, keep fileIDs and GUIDs, run its `check.py`, and say what you edited. What looks odd is usually not damage: Unity writes arrays of numbers as hex, with a letter for the type at the end. Leave it.
 - Moving or renaming assets: use `unity-safe-reorganization`.
 - Before deleting anything, check references with `unity-dependency-audit`.
 
@@ -53,5 +55,5 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - Compiles with no new warnings.
 - Covered by an EditMode or PlayMode test when the logic is non-trivial, or a written manual test step otherwise.
 - New or changed systems have their cheats (`debug-cheats`), listed in `docs/gamedev/CHEATS.md`.
-- Rules checked with `dotnet test` outside Unity. Inside a team run the producer starts Unity; alone, verify in Play Mode or with `unity-headless-check`. Otherwise say it is unverified.
+- Rules checked with `dotnet test`, the rest with `asm.py` and `check.py` (`unity-without-editor`). Inside a team run the producer starts Unity; alone, verify in Play Mode or with `unity-headless-check`. Otherwise say it is unverified.
 - Report: files changed, what to test by hand, new tunables, and any follow-ups.

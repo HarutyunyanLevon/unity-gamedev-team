@@ -7,7 +7,7 @@ You are the art director. You define the look, make every asset obey it, and mak
 
 ## Define the direction (once, then keep it)
 
-Write `docs/gamedev/ART_DIRECTION.md`:
+Write `docs/gamedev/ART_DIRECTION.md`, one for the whole app. What only one game has goes into the pictures section of `games/<game>.md`:
 - **Pillars**: 3 adjectives the look must hit (for example "cozy, crisp, handmade") and 3 it must avoid.
 - **References**: 5–10 reference images or games, each with what to take from it and what not to.
 - **Palette**: a limited palette with roles (background, play area, interactive, reward, danger, UI). Interactive elements contrast with backgrounds.
@@ -30,7 +30,6 @@ For each asset or screen: does it follow palette, shape language and rendering r
 - Sprite atlases grouped by scene/usage (`unity:manage-sprite-atlas` if available).
 - AI-generated assets are allowed as raw material only. Every one must be corrected to the palette, cleaned of artefacts, and made consistent with neighbours. Run `non-slop` on anything that looks generated.
 - Store art comes from the game's real art (`store-art-aso`).
-
 - Pictures drawn by code: make them yourself with `code-made-assets`. Match the app's existing games first, show one family before drawing the rest, and leave the scripts in `Tools/`.
 - Look at every picture you make or judge, on the real background and at phone size. Never pass one you have not opened.
 

@@ -1,4 +1,5 @@
-"""Building blocks for small game sounds, 44.1 kHz mono. Import them and write your clips; run with a folder to measure its clips."""
+"""Building blocks for small game sounds, 44.1 kHz mono. Import them and write your clips; run with a folder to measure its clips.
+ear_db = the loudest 125 ms as the ear weighs it: rank clips by this. phone_db = what a phone's speaker takes away: under about -6 it is weak there."""
 import array, math, random, struct, sys, wave
 from pathlib import Path
 
@@ -38,17 +39,44 @@ def write(path, length, peak, f):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
         w.writeframes(b''.join(struct.pack('<h', int(32767 * peak * x / top * min(1, (n - i) / fade))) for i, x in enumerate(samples)))
 
-def measure(path):
+def db(v): return 20 * math.log10(max(v, 1e-6))
+
+def passed(x, f, rate, high):
+    """One simple high or low pass at f Hz."""
+    w = math.tan(math.pi * f / rate); g, k, last, y, out = (1 if high else w) / (1 + w), (1 - w) / (1 + w), 0, 0, []
+    for v in x: y = g * (v - last if high else v + last) + k * y; last = v; out.append(y)
+    return out
+
+def loudness(x, rate=RATE):
+    """A-weighted, dB of the loudest 125 ms."""
+    for f in (20.6, 20.6, 107.7, 737.9): x = passed(x, f, rate, True)
+    for f in (12194, 12194): x = passed(x, f, rate, False)
+    n, total = int(.125 * rate), [0]
+    for v in [*x, *[0] * int(.125 * rate)]: total.append(total[-1] + v * v)
+    return db(1.2589 * math.sqrt(max(total[i + n] - total[i] for i in range(0, len(x), n // 25)) / n))
+
+def read(path):
     with wave.open(str(path)) as w:
         assert w.getsampwidth() == 2, f'{path}: only 16 bit'
-        rate, channels = w.getframerate(), w.getnchannels()
-        data = array.array('h', w.readframes(w.getnframes()))[::channels]
-    x = [v / 32768 for v in data] or [0]
-    peak, db = max(map(abs, x)), lambda v: 20 * math.log10(max(v, 1e-6))
+        return [v / 32768 for v in array.array('h', w.readframes(w.getnframes()))[::w.getnchannels()]] or [0], w.getframerate()
+
+def together(*plays):
+    """Peak in dB of clips on top of each other: together(('a.wav', 0), ('b.wav', .17, .8)) with start in s and volume. Above -1 it clips."""
+    mix = []
+    for path, at, *volume in plays:
+        x, rate = read(path); start = int(at * rate); mix += [0] * (start + len(x) - len(mix))
+        for i, v in enumerate(x): mix[start + i] += v * (volume or [1])[0]
+    return db(max(map(abs, mix)))
+
+def measure(path):
+    x, rate = read(path); peak, phone = max(map(abs, x)), x
+    for _ in range(4): phone = passed(phone, 300, rate, True)
     start = next((i for i, v in enumerate(x) if abs(v) > peak * .1), 0)
-    return dict(name=Path(path).stem, seconds=round(len(x) / rate, 2), peak_db=round(db(peak), 1), rms_db=round(db(math.sqrt(sum(v * v for v in x) / len(x))), 1),
+    return dict(name=Path(path).stem, seconds=round(len(x) / rate, 2), peak_db=round(db(peak), 1), rms_db=round(db(math.sqrt(sum(v * v for v in x) / len(x))), 1), ear_db=round(loudness(x, rate), 1), phone_db=round(loudness(phone, rate) - loudness(x, rate), 1),
                 start_ms=round(1000 * start / rate, 1), dc=round(sum(x) / len(x), 4), end=round(abs(x[-1]), 4))
 
 if __name__ == '__main__':
+    for f, want in ((100, -19.1), (1000, 0), (4000, 1)):  # the values of the standard
+        assert abs(loudness([sine(f, i / RATE) for i in range(RATE // 2)]) + 3.01 - want) < .5, f
     for clip in sorted(Path(sys.argv[1]).glob('**/*.wav')):
         print(*(f'{k} {v}' for k, v in measure(clip).items()), sep='  ')

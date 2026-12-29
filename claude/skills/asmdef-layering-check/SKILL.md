@@ -9,7 +9,7 @@ Assembly definition references are the cheapest architecture enforcement Unity h
 
 ## 1. Read the rule
 
-Take the layer table from the project's `CLAUDE.md` (or the architecture doc it points to). Write it down as "assembly family → allowed Gamebox/project references". An assembly family is the runtime assembly plus its `.Editor` and `.Tests` assemblies, which may reference their own runtime assembly.
+Take the layer table from the project's `CLAUDE.md` (or the architecture doc it points to). Write it down as "assembly family → allowed project references". An assembly family is the runtime assembly plus its `.Editor` and `.Tests` assemblies, which may reference their own runtime assembly.
 
 If the rule is missing or ambiguous, ask; don't infer layers from folder names.
 

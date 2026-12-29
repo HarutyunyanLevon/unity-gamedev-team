@@ -15,6 +15,13 @@ Collect per level (or per wave/stage), from analytics, bot simulation (`testable
 
 Plot attempts-to-clear per level. Without data, estimate with a bot simulation and mark it as an estimate.
 
+**Before you trust a robot:**
+- Watch it play a few levels, move by move. One silly habit, such as ignoring a free win, bends the whole curve.
+- Run a **careless** one beside the average one. Levels that look equal for the average robot can be 70% and 5% for the careless one, and real players stand between them.
+- Give the spread between seeds, not only the mean: with the same settings one deal can be a gift and the next hopeless. Fixed or daily levels use seeds tested one by one.
+- A seed picked because a robot did well on it flatters that robot. Measure the picked seeds again with other random choices or another robot.
+- If the generator promises that a level can be won, replay its own winning order through the real rules, with every blocker, bonus and helper on, for every seed that ships.
+
 ## 2. Read the shape
 
 A healthy mobile curve is a **sawtooth that trends upward**: a few levels build up, a harder "boss" level, then a relief level, then the next teeth start a little higher. Look for:

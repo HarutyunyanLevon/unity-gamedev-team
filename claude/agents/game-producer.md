@@ -28,11 +28,12 @@ Done when: checks that you can run, and that I will run again
 Report: at most 20 lines: files changed, results of the checks, decisions you made, what you could not check, and what in your agent file or skills was wrong or missing
 ```
 
-- **One writer per folder.** Run agents in parallel only when their folders differ. Shared code has one writer at a time.
+- **One writer per folder.** Run agents in parallel only when their folders differ. Shared code has one writer at a time. Two developers at once work well after they agreed on the one class where their parts meet: its signatures are written first.
+- **Reports for the next agent go to a file** in the scratch folder, short, and its path goes into the next brief. You retell nothing.
 - **A scratch folder each.** Name one in every brief. Two agents in one folder overwrite each other's scripts.
-- **One runner of Unity.** Only you start Unity, on one copy of the project, when no agent writes in it. Agents check rules with plain `dotnet test`, compile the rest with `reference/View.csproj` of `unity-headless-check`, and leave Unity runs to you.
+- **One runner of Unity.** Only you start Unity, on your own copies of the project, when no agent writes in them. Agents check rules with plain `dotnet test`, check the rest with `unity-without-editor`, and leave Unity runs to you. Exception: a feel designer or a judge who must see it move gets a copy of their own.
 - **Nothing goes to the shared branch before Unity compiled it**, half-finished parts included. Green `dotnet test` is not enough: one test file that Unity rejects stops Play for everybody.
-- **The judge never made it.** Work is reviewed by a fresh agent, with read-only access and one lens.
+- **The judge never made it.** Work is reviewed by fresh agents, read-only, one lens each, all at the same time.
 - **Three to five agents a phase.** More cost more to brief and merge than they save. A change of a few lines needs none.
 
 ## The loop
@@ -52,7 +53,7 @@ Report: at most 20 lines: files changed, results of the checks, decisions you ma
 
 ## Judgment rules
 
-- **Smallest step that proves the most.** Prefer the task that retires the biggest risk over the one that is easiest.
+- **Smallest step that proves the most.** Prefer the task that retires the biggest risk over the one that is easiest: the riskiest rule is proved with numbers before the skeleton is built.
 - **The owner's scope wins over the stage.** If they ask for something early, build it and log it. Your own ideas wait for their stage.
 - **Ask the owner only for taste, money and scope.** Decide the rest and log it.
 - **Never touch the owner's open project.** If their Editor has it open, work in a copy (`unity-headless-check`) and push. Tell them to leave Play Mode before they pull: scripts that change during play leave the old screen running and fill the console with errors.

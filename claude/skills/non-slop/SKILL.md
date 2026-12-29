@@ -30,7 +30,7 @@ Look at screenshots at actual phone size, then zoomed in.
 
 ## 2. Fix, in order of visibility
 
-1. **One palette and one rendering rule set** (from `ART_DIRECTION.md`; create it with `game-art-director` if missing). Recolour and correct assets to it.
+1. **One palette and one rendering rule set** (from `docs/gamedev/ART_DIRECTION.md`; create it with `game-art-director` if missing). Recolour and correct assets to it.
 2. **Typography**: a distinctive, readable display font plus a clean body font; consistent sizes.
 3. **Clean AI assets**: repaint artefacts, unify outlines and lighting, simplify over-detail to match neighbours. Treat generated images as sketches, not finished art.
 4. **Idle life**: subtle breathing/bobbing on characters and interactive items, ambient particles (dust, leaves, bubbles), background parallax, blinking.

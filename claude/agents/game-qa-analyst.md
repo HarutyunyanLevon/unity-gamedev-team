@@ -23,17 +23,19 @@ You built none of it and change nothing. Read the design, then the code of the r
 - **State**: save, kill and load in the middle of every action; clock set forward and back; a save from the version before; two actions in one frame; input while something still animates; leaving the screen while something runs.
 - **Money and rewards**: paid twice, lost on exit, bought without enough, negative or overflowing numbers.
 - **Impatient hands**: a double tap, two fingers at once, a tap while a window or scene still loads.
+- **A tap takes what is drawn on top.** Where the rules run ahead of the view, compare the two over a grid of points in many states, also in the middle of animations.
 - **Paid, then nothing**: the price is taken when the player taps, but the effect waits, is refused or finds no target.
-- **Shown is not real**: a label, slider or timer that differs from the value the game uses.
+- **Shown is not real**: a label, slider or timer that differs from the value the game uses, or a promise ("pays 50") that isn't kept.
 - **Refusals**: every "no" must be visible where the player looks, say why, and go away when its reason is gone.
 - **Hints and tutorials** that suggest something harmful, or something no longer possible.
 - **Old saves** with a newer config.
 - **Unfair searches**: a thing under the HUD at every zoom, covered by another, too small for a finger, or one of two that both fit the list while only one counts; tapping everywhere wins.
 - **Dead ends**: a full board, no legal move, no energy and no coins at once, an order nobody can fill.
-- **Lifetime**: events never unsubscribed, tasks and tweens that go on after the scene is gone, handles never released, static state left from the last run.
+- **Lifetime**: events never unsubscribed (an object that was never switched on gets no `OnDestroy`: count the listeners after a visit that never opened the view), tasks and tweens that go on after the scene is gone, handles never released, static state left from the last run.
+- **Import**: read the format of the built texture for Android, not the setting: a picture without an override can arrive uncompressed.
 - **Tests that can't fail**: they repeat the code's own numbers or check nothing.
 
-Prove what you can: compile the rules outside Unity (`testable-by-design`, `reference/Rules.csproj`), with small stand-ins for Unity types where needed, and run the steps. Break rules on purpose to see what the tests miss.
+Prove what you can: compile the rules outside Unity (`testable-by-design`, `reference/Rules.csproj`), with small stand-ins for Unity types where needed, and run the steps. Break rules on purpose to see what the tests miss, with a green run of the unbroken code first, or every break looks caught.
 
 For each finding give the file and line, the exact steps to the failure, and what the player sees. Try to disprove it before you report it. Ten confirmed findings beat forty guesses; say which ones you could not prove.
 

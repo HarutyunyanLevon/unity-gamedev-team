@@ -17,12 +17,16 @@ unity.sh method <copy> Builder.Android       # an editor method, such as a build
 
 Keep the copy for the whole piece of work, commit and push from it, and never sync by copying files into the owner's folder. Give long runs to the background.
 
+**Several copies at once** halve a long test run: `FILTER='Shop|Hub' unity.sh test <copy 1> PlayMode & FILTER='Level' unity.sh test <copy 2> PlayMode & wait`. Each takes several GB of memory, so start with two. A new test that no filter names never runs, and nobody notices: add up the counts of the parts and compare them with one run without a filter.
+
+**Between copies**: before you merge or check out a branch from another local copy, copy its `.git/lfs/objects` over as well, or pictures that were never pushed arrive as small text files. When a picture or prefab looks old after a pull, its import is stale: run an editor method with `AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ImportRecursive)`.
+
 ## 1. Cheap first
 
 | Check | How | Time |
 |---|---|---|
 | Rules without Unity | If the rules asmdef has `noEngineReferences`, compile it and its tests with a small `.csproj` outside the project and run `dotnet test` | seconds |
-| All code compiles, without Unity | `dotnet build` with `reference/View.csproj` (usage inside), once as Editor and once as player. Also works for agents that may not start Unity | seconds |
+| All code compiles, and no prefab, scene or `.meta` has a broken link | `asm.py` and `check.py` of `unity-without-editor`. For agents that may not start Unity, and before every start | seconds |
 | Shaders | an editor method that renders the material to a picture, and `ShaderUtil` / `ShaderData.Pass.CompileVariant` for GLES3 and Vulkan. Unity shows no shader error in a normal test run | a minute |
 | Compile | `Unity -batchmode -nographics -quit -projectPath <p> -logFile <log>`, then search the log for `error CS` | under a minute |
 | EditMode tests | `-batchmode -nographics -runTests -testPlatform EditMode -testResults <xml>` | minutes |
@@ -40,6 +44,9 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 
 - **Silent**: `AudioListener.volume = 0` in `SetUp`, put back in `TearDown`. The run is on somebody's own machine. Emulators start with `-no-audio`.
 - Wait for a condition with a time limit, never for a fixed time alone.
+- **Swipe with a finger, not with code.** Setting `verticalNormalizedPosition` passes even when the list has nothing under the finger that takes touches. Send real input for every list, page and drag once.
+- Android's back gesture is down and up in one frame, often the first key of a keyboard that was not there before: test exactly that. An `InputAction` catches it, `Keyboard.current.escapeKey.wasPressedThisFrame` does not.
+- Tap the middle of what is drawn, never an edge between two things: rounding decides there, and the test fails now and then.
 - Give the test a save folder of its own (one static `Folder` that all save code uses, set to `<project>/Temp/TestSave` in `SetUp`). Never move the owner's save aside: all copies of a project share one `persistentDataPath`, and two runs at once lose it.
 - A project that sets `EditorSceneManager.playModeStartScene` must clear it when the active scene's name starts with `InitTestScene` (listen to `sceneSaved`). Otherwise the test runner never starts and the run hangs without a message.
 
@@ -51,7 +58,7 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 2. Switch the root overlay canvases to `ScreenSpaceCamera` with that camera for the shot.
 3. `Canvas.ForceUpdateCanvases()`, `camera.Render()`, `ReadPixels`, save as PNG, and put everything back.
 
-Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. Put the pictures on one contact sheet and open it. A cut-off run leaves `Assets/InitTestScene*.unity` behind: delete it. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
+Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. **The layout must have run at that size**: code that places things in `Update` or by `Screen.height` knows nothing of a larger texture, and the picture lies. Call its layout method in the helper, or set the real size and wait two frames, and check once that a tall picture differs where it should. Put the pictures on one contact sheet and open it. A cut-off run leaves `Assets/InitTestScene*.unity` behind: delete it. Delete pictures from before the last change, or somebody judges those. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
 
 The shot changes the canvases and the screen's size: wait a frame before you use a screen position again, and take every picture through the same helper, or it shows the small test window instead of a phone.
 
@@ -61,7 +68,7 @@ Shoot one screen at several moments (0.1, 0.5, 2, 4 s) when something looks wron
 
 ## 4. Building scenes and prefabs from code
 
-A one-off editor script is a good way to make the first version of many prefabs. Then:
+A one-off editor script is a good way to make the first version of many prefabs; without Unity, use `unity-without-editor`. Then:
 
 - Check by reflection that every serialized reference of the project's own components is set, and fail if not.
 - Opening a scene in `Single` mode destroys assets that only local variables hold. Create scenes additively, save and close them.

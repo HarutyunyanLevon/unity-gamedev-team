@@ -21,6 +21,7 @@ Target: **Unity**, mobile (Android + iOS) by default, or PC/Steam: see **Platfor
 docs/gamedev/
   STAGE.md          current stage, why, exit criteria status; one section per game if there are several
   CONCEPT.md        one-page concept: fantasy, core verb, core loop, audience, monetization model
+  ART_DIRECTION.md  the look of the whole app: palette, outline, light, shapes, fonts; the art director writes it before the first picture
   games/<game>.md   the design of one game in an app with several
   TEAM.md           which agent did what, who checked it, lessons for the team
   DECISIONS.md      dated log of decisions and the reason for each
@@ -80,6 +81,7 @@ The game project's `CLAUDE.md` names its platform on a line **outside** this blo
 | Remote config, flags, analytics, A/B | `game-config-analytics-engineer` |
 | Store builds and submission | `mobile-release-engineer` |
 | Prove that scenes and screens work with nobody at the Editor | `unity-headless-check` skill |
+| Write or check scenes, prefabs and assets where Unity may not run | `unity-without-editor` skill |
 | Package or asmdef added or changed | `asmdef-layering-check` skill |
 | Before any commit; settings you didn't touch | `settings-drift-check` skill |
 <!-- unity-gamedev-team:end -->

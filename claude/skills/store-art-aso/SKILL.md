@@ -13,7 +13,7 @@ Store art must show the real game. Misleading screenshots get rejected and earn 
 
 - One clear subject (character, key object or core-mechanic symbol), large, readable at 48 px; no small text.
 - Strong silhouette and contrast; test on light and dark backgrounds and next to competitors' icons in the category.
-- Built from the game's art and palette (`ART_DIRECTION.md`).
+- Built from the game's art and palette (`docs/gamedev/ART_DIRECTION.md`).
 - Make 2–3 variants for a store listing experiment (Play) or product page optimization (App Store).
 
 ## 2. Screenshots

@@ -2,7 +2,7 @@
 
 A team of Claude Code agents, skills and commands for building **Unity games**, from concept to live ops. Mobile (Android + iOS) by default, or PC/Steam: put `Platform: pc-steam` in the game project's `CLAUDE.md` (outside the team block).
 
-**12 agents · 30 skills · 5 commands.** The main session is the producer. It briefs the specialists, puts their work together and lets a fresh agent judge it. Stages decide how much checking a piece of work needs.
+**12 agents · 31 skills · 5 commands.** The main session is the producer. It briefs the specialists, puts their work together and lets a fresh agent judge it. Stages decide how much checking a piece of work needs.
 
 ## Install into a game project
 
@@ -65,7 +65,7 @@ Optional: if the Unity plugin skills (`unity:*`, `unity-perf:*`) are installed, 
 | Area | Skills |
 |---|---|
 | Pipeline | `stage-ladder`, `game-review`, `release-gate`, `dreamer-bridge` |
-| Unity engineering | `unity-project-audit`, `unity-safe-reorganization`, `unity-dependency-audit`, `asmdef-layering-check`, `unity-debugging`, `unity-profiling`, `testable-by-design`, `unity-headless-check`, `debug-cheats` |
+| Unity engineering | `unity-project-audit`, `unity-safe-reorganization`, `unity-dependency-audit`, `asmdef-layering-check`, `unity-debugging`, `unity-profiling`, `testable-by-design`, `unity-headless-check`, `unity-without-editor`, `debug-cheats` |
 | Design and feel | `core-loop-review`, `ftue-review`, `difficulty-curve`, `economy-balance`, `ui-ux-audit`, `non-slop`, `tuning-workbench`, `code-made-assets` |
 | Quality | `regression-check`, `playtest-triage`, `retrospective` |
 | Mobile | `store-readiness`, `mobile-device-check`, `ads-mediation-review`, `store-art-aso`, `short-form-video` |

@@ -37,6 +37,8 @@ if [ "$cmd" = copy ]; then
   git -C "$copy" remote set-url origin "$(git -C "$project" remote get-url origin)"
   # Library saves the first import. Its lock files belong to the open Editor and may refuse to be copied.
   cp -r "$project/Library" "$copy/Library" 2>/dev/null
+  # Pictures that were never pushed exist only in the project: a later merge or checkout needs them here
+  lfs="$(git -C "$project" rev-parse --path-format=absolute --git-common-dir)/lfs/objects"; [ -d "$lfs" ] && mkdir -p "$copy/.git/lfs" && cp -rn "$lfs" "$copy/.git/lfs/" 2>/dev/null
   echo "copied $(git -C "$copy" log -1 --format='%h %s'). Changes that were not committed are not in it."
   exit 0
 fi
