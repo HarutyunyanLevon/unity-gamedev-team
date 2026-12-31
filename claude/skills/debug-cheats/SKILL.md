@@ -13,6 +13,15 @@ Goal: anyone on the team can reach any game state in a few taps, on device, with
 
 If the project already has its own cheat framework, extend that one and skip this section.
 
+An app with several games, or with more than about 20 cheats, needs what the reference menu lacks:
+
+- **A tab for each system and one for the open game**, the same in every game and in the menu. Systems own their cheats; a game never writes one for coins, lives or quests again.
+- **Names, icons, keys, amounts and log filters in an asset**, one sheet for each tab. Code only says what an id does, by constants. A test compares the ids of both sides, another fails when a system has no cheats or no log filter.
+- **One key, one meaning** in all games, from one shared sheet.
+- **An amount** is a few buttons from the sheet and a field for any other number.
+- **Windows open with sample data**, from services of their own that save nothing. The test compares the save file before and after.
+- **Everything a cheat registers goes when its scene goes.** A test opens and closes each game and counts what is left.
+
 Reference code is in `reference/` next to this file. Copy it into the game:
 
 | File | Goes to | What it is |
@@ -50,9 +59,10 @@ Rules:
 2. **Gameplay reads flags, never cheats.** Gameplay code may read `CheatFlags.X`. It must never call into `Game.Cheats`.
 3. **Presets over input fields.** Typing is painful on phones. Use 2–4 preset values per cheat (`+1000`, `+100k`, `level 1/10/50`).
 4. **Destructive cheats** (wipe, reset, delete) get `Confirm = true`.
-5. **Tag cheated data.** Pass `source: "cheat"` (or the game's equivalent) to economy and analytics calls, and set a `usedCheats` flag in the save, so dev data and bug reports can be filtered.
-6. **Name cheats by outcome** ("Skip to level 20", not "SetLvl").
-7. Cheats are also an API: PlayMode tests and bots can call `CheatRegistry.Run("Progress/Win level")` to set up a state.
+5. **Log every change of a shared system with its reason**, in one line and one place: `Coins +20, now 220, from level 5`, and mark what a cheat did. Cheats, tests and bug reports all read it.
+6. **Tag cheated data.** Pass `source: "cheat"` (or the game's equivalent) to economy and analytics calls, and set a `usedCheats` flag in the save, so dev data and bug reports can be filtered.
+7. **Name cheats by outcome** ("Skip to level 20", not "SetLvl").
+8. Cheats are also an API: PlayMode tests and bots can call `CheatRegistry.Run("Progress/Win level")` to set up a state.
 
 ## The sweep: "cheats everywhere"
 

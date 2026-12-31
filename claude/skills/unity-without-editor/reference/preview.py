@@ -10,6 +10,7 @@ from uyaml import Project, docs
 project, file, out = Project(sys.argv[1]), sys.argv[2], sys.argv[3]
 W, H = map(int, (sys.argv[4:] or ['1080x1920'])[0].split('x'))
 D = docs(Path(file).read_text('utf8') if Path(file).exists() else project.read(file)); left_out, cache, roots = {}, {}, []
+D = {i: d for i, d in D.items() if d[0] != 224 or 'm_AnchorMin' in d[1]}  # without those that only stand for a part of a nested prefab
 
 def field(d, k, default=''):
     m = re.search(rf'^  {k}: ?(.*)$', d, re.M); return m[1] if m else default
@@ -126,7 +127,7 @@ def main():
     match = nums(scaler, 'm_MatchWidthOrHeight', (0,))[0]; mode = field(scaler, 'm_ScreenMatchMode', '1')
     k = min(W / rw, H / rh) if mode == '1' else max(W / rw, H / rh) if mode == '2' else (W / rw) ** (1 - match) * (H / rh) ** match
     cv = Image.new('RGBA', (W, H), (70, 70, 80, 255)); parents = {i: link(b, 'm_Father') for i, (n, b) in D.items() if n == 224}
-    roots[:] = [i for i, f in parents.items() if f not in parents]
+    roots[:] = [i for i, f in parents.items() if f == '0']
     for r in roots: draw(cv, r, 0, 0, W / k, H / k, (k, k))
     if n := sum(k == 1001 for k, _ in D.values()): left_out['nested prefabs'] = n
     if n := sum(k == 212 for k, _ in D.values()): left_out['sprites in the world'] = n

@@ -9,7 +9,7 @@ Specialists do the work of every step below; you brief, integrate and check. Fol
 
 | # | Step | Who | Done when |
 |---|---|---|---|
-| 1 | **Look around.** What earlier games and `DECISIONS.md` settled, open lessons in `TEAM.md`. Does the app's architecture fit this game: what can be used as it is, what must be shared or added first, what is out of date | you; `unity-developer`, read-only, for the architecture | A list of shared systems to use, and what is missing in them |
+| 1 | **Look around.** What earlier games and `DECISIONS.md` settled, open lessons in `TEAM.md`. Does the app's architecture fit this game: what can be used as it is, what must be shared or added first, what is out of date | you; `unity-developer`, read-only, for the architecture | A list of shared systems to use, and what is missing in them. In an app with several games their contract is written down (such as `docs/gamedev/SYSTEMS.md`), and what is missing is added there first, with tests, before the game is built on it |
 | 2 | **Design.** Research how the best current games of the genre do it, then draft `docs/gamedev/games/<game>.md`: core loop, rules with a worked example, first numbers, screens, look, sound, cheats and log, what is left out | `game-systems-designer`, with `game-ui-ux-designer` for the screens and `game-art-director` for the look | `ART_DIRECTION.md` exists. The owner picked the taste questions (at most 4 a round, each with a recommendation) and said yes to the design |
 | 2b | **Prove the riskiest part** while the owner reads: a small sample of what the game stands or falls with, such as the riskiest rule with a robot, a corner of the picture, one item chain, or the core move on a grey board | the agent whose craft it is | The owner has seen or tried it, or a number proves it |
 | 3 | **Contract.** Folders, asmdefs, and the public surface of the rules: config, state, commands in, events out. Signatures only, and it compiles | one `unity-developer` | The others can write against it without asking |
@@ -23,4 +23,5 @@ Specialists do the work of every step below; you brief, integrate and check. Fol
 
 - Show the owner something to see early: the first drawn pictures in step 4, the first playable board in step 5.
 - An improvement to something shared goes to the earlier games too, and their tests must stay green.
+- Coins, lives, boosters, rewards, quests, progress, story, settings and the log are the app's. The game has a cheat tab and a row of log filters of its own, and nothing else of that kind.
 - Skip a step only when the owner says so. Say in the handover which steps were skipped.

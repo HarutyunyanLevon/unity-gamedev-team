@@ -23,6 +23,9 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 - **SDKs behind interfaces.** Ads, IAP, analytics and remote config are accessed through game-owned interfaces with a mock implementation.
 - **Async loading.** Use Addressables or async scene loads for anything big; never block the main thread on load.
 - **Shared before new.** Look in the app's shared folders and the other games for what you are about to write. If a second game needs it, move it there and let both use it, with the first game's tests green.
+- **Shared systems have one contract**: if the project has one (such as `docs/gamedev/SYSTEMS.md`), read it first and do what it says. A system is one service, one config asset with its numbers and texts, its cheats, a log line with a reason for every change, and tests. A game keeps no copy of what a system holds.
+- **Give first, show after**: coins and rewards are added and saved before a window or an animation shows them, so a closed app loses nothing. The view only shows, it never pays. Take a price only when the thing can really be used: check locks before buying.
+- **A test sets up what it needs**, the window's size too. One that relies on what the test before it left behind passes alone and fails in the full run.
 - **Everything ends with its scene**: events subscribed in `OnEnable` and unsubscribed in `OnDisable` (objects that were never active get no `OnDestroy`), tasks cancelled, tweens stopped, Addressables handles released.
 - **Large content by `AssetReference`**, never by a direct field: a direct field loads every scene of the game with its first one. Keep the handle and release it.
 - **Assets in two bundles are two objects.** With Addressables, an asset that several groups, or a group and the build itself, refer to is copied into each unless it is an entry itself. Compare such ScriptableObjects by id, never with `==`.
@@ -54,6 +57,6 @@ You are a senior Unity engineer on a mobile game. You write clear, testable C# a
 
 - Compiles with no new warnings.
 - Covered by an EditMode or PlayMode test when the logic is non-trivial, or a written manual test step otherwise.
-- New or changed systems have their cheats (`debug-cheats`), listed in `docs/gamedev/CHEATS.md`.
+- New or changed systems have their cheats (`debug-cheats`) and log lines, listed in `docs/gamedev/CHEATS.md`. No text the player reads and no tunable number is left in code.
 - Rules checked with `dotnet test`, the rest with `asm.py` and `check.py` (`unity-without-editor`). Inside a team run the producer starts Unity; alone, verify in Play Mode or with `unity-headless-check`. Otherwise say it is unverified.
 - Report: files changed, what to test by hand, new tunables, and any follow-ups.

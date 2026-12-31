@@ -61,7 +61,7 @@ Start at the boot scene and press the real buttons (`button.onClick.Invoke()`): 
 
 Shoot each screen in 1080x1920, 1080x2400 and 1536x2048. **The layout must have run at that size**: code that places things in `Update` or by `Screen.height` knows nothing of a larger texture, and the picture lies. Call its layout method in the helper, or set the real size and wait two frames, and check once that a tall picture differs where it should. Put the pictures on one contact sheet and open it. A cut-off run leaves `Assets/InitTestScene*.unity` behind: delete it. Delete pictures from before the last change, or somebody judges those. Look for clipped or overlapping things, empty bars that still show a sliver, text that is wrong for the state, and tutorials that cover what they explain.
 
-The shot changes the canvases and the screen's size: wait a frame before you use a screen position again, and take every picture through the same helper, or it shows the small test window instead of a phone.
+The shot changes the canvases and the screen's size: the helper that taps waits a frame before it works out a screen position (without it, a tap lands beside its target now and then), and take every picture through the same helper, or it shows the small test window instead of a phone.
 
 File names that differ only in upper and lower case overwrite each other on Windows.
 
